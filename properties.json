@@ -473,6 +473,566 @@
           "note": "掲載元更新日不明"
         }
       ]
+    },
+    {
+      "id": "lexio-sakuragawa-11-66",
+      "name": "レクシオ川崎桜川公園",
+      "district": "浜町3丁目",
+      "price": 3290,
+      "layout": "3LDK",
+      "area": 66.53,
+      "built": "2008-05",
+      "floor": 11,
+      "floors": 13,
+      "station": "浜川崎",
+      "walk": 16,
+      "management": 17220,
+      "repair": 13500,
+      "status": "居住中",
+      "parking": "空きあり・14,000〜18,000円/月（9月確認）",
+      "sourceUpdated": "2026-12-14",
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "ノムコム",
+          "url": "https://www.nomu.com/mansion/id/FC4CX005/"
+        }
+      ],
+      "note": "その他費用2,000円/月。",
+      "tracking": "掲載情報あり",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "price": 3290,
+          "state": "掲載情報あり",
+          "status": "居住中",
+          "note": "掲載元更新日 2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "clio-kawasaki-6-4-66",
+      "name": "クリオ川崎六番館",
+      "district": "小田7丁目",
+      "price": 3290,
+      "layout": "3LDK",
+      "area": 66.7,
+      "built": "1998-09",
+      "floor": 4,
+      "floors": 13,
+      "station": "浜川崎",
+      "walk": 11,
+      "management": 6870,
+      "repair": 11770,
+      "status": "居住中",
+      "parking": "空きなし",
+      "sourceUpdated": "2026-12-17",
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "HOME'S",
+          "url": "https://www.homes.co.jp/mansion/b-37021610000647/"
+        }
+      ],
+      "note": "築年月に掲載元間の差（1998年8月・9月）あり。",
+      "tracking": "掲載情報あり",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "price": 3290,
+          "state": "掲載情報あり",
+          "status": "居住中",
+          "note": "掲載元更新日 2026-12-17"
+        }
+      ]
+    },
+    {
+      "id": "clio-kawasaki-6-8-66",
+      "name": "クリオ川崎六番館",
+      "district": "小田7丁目",
+      "price": 3598,
+      "layout": "3LDK",
+      "area": 66.7,
+      "built": "1998-08",
+      "floor": 8,
+      "floors": 13,
+      "station": "浜川崎",
+      "walk": 9,
+      "management": 6870,
+      "repair": 11770,
+      "status": "空室",
+      "parking": "要確認",
+      "sourceUpdated": "2026-12-13",
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "Yahoo!不動産",
+          "url": "https://realestate.yahoo.co.jp/used/mansion/detail_corp/0025455880/"
+        },
+        {
+          "name": "ノムコム",
+          "url": "https://www.nomu.com/mansion/id/RC470989/"
+        }
+      ],
+      "note": "別住戸。駅徒歩時間・築年月は掲載元により差あり。",
+      "tracking": "掲載情報あり",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "price": 3598,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "掲載元更新日 2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "clio-daishi-higashi-1-14-78",
+      "name": "クリオ川崎大師東壱番館",
+      "district": "大師河原2丁目",
+      "price": 4480,
+      "layout": "3LDK",
+      "area": 78.77,
+      "built": "2001-03",
+      "floor": 14,
+      "floors": 14,
+      "station": "大師橋",
+      "walk": 3,
+      "management": 11900,
+      "repair": 22220,
+      "status": "居住中",
+      "parking": "空きなし",
+      "sourceUpdated": "2026-12-17",
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "ナイス",
+          "url": "https://www.house.jp/kaitai/detail/99400612/013/"
+        }
+      ],
+      "note": "最上階。",
+      "tracking": "掲載情報あり",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "price": 4480,
+          "state": "掲載情報あり",
+          "status": "居住中",
+          "note": "掲載元更新日 2026-12-17"
+        }
+      ]
+    },
+    {
+      "id": "ark-kawasaki-minami-5-76",
+      "name": "アークプラザ川崎南",
+      "district": "鋼管通4丁目",
+      "price": 4180,
+      "layout": "3LDK",
+      "area": 76.25,
+      "built": "2004-04",
+      "floor": 5,
+      "floors": 7,
+      "station": "浜川崎",
+      "walk": 7,
+      "management": 12000,
+      "repair": 23260,
+      "status": "空室",
+      "parking": "月額無償",
+      "sourceUpdated": "2026-12-11",
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "ノムコム",
+          "url": "https://www.nomu.com/mansion/id/RC470903/"
+        }
+      ],
+      "note": "登録済み4階とは別住戸。",
+      "tracking": "掲載情報あり",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "price": 4180,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "掲載元更新日 2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "grancity-parkside-3-77",
+      "name": "グランシティ川崎パークサイドレジデンス",
+      "district": "小田5丁目",
+      "price": 4280,
+      "layout": "3LDK",
+      "area": 77.27,
+      "built": "2002-12",
+      "floor": 3,
+      "floors": 7,
+      "station": "小田栄",
+      "walk": 7,
+      "management": 15630,
+      "repair": 29370,
+      "status": "空室",
+      "parking": "専用使用権付き・料金要確認",
+      "sourceUpdated": "2026-12-10",
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "ノムコム",
+          "url": "https://www.nomu.com/mansion/id/RB670989/"
+        },
+        {
+          "name": "Yahoo!不動産",
+          "url": "https://realestate.yahoo.co.jp/used/mansion/detail_corp/0025346432/"
+        }
+      ],
+      "note": "その他費用2,268円/月。 一覧では4,150万円の別掲載も見つかったが、詳細確認できた4,280万円を採用。",
+      "tracking": "掲載情報あり",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "price": 4280,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "掲載元更新日 2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "ogar-kawasaki-2-2-79",
+      "name": "オガール川崎弐番館",
+      "district": "小田6丁目",
+      "price": 3950,
+      "layout": "3LDK",
+      "area": 79.71,
+      "built": "1995-03",
+      "floor": 2,
+      "floors": 6,
+      "station": "小田栄",
+      "walk": 10,
+      "management": 12000,
+      "repair": 20700,
+      "status": "空室",
+      "parking": "7,000〜8,000円/月・空き要確認",
+      "sourceUpdated": "2026-12-11",
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "ノムコム",
+          "url": "https://www.nomu.com/mansion/id/RC470885/"
+        }
+      ],
+      "note": "",
+      "tracking": "掲載情報あり",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "price": 3950,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "掲載元更新日 2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "kawasaki-island-suite-1-66",
+      "name": "カワサキアイランドスイート",
+      "district": "小田栄2丁目",
+      "price": 4480,
+      "layout": "4LDK",
+      "area": 66.61,
+      "built": "2013-07",
+      "floor": 1,
+      "floors": 19,
+      "station": "小田栄",
+      "walk": 5,
+      "management": 10630,
+      "repair": 11320,
+      "status": "居住中",
+      "parking": "空きあり・900〜5,900円/月（8月確認）",
+      "sourceUpdated": "2026-12-17",
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "ノムコム",
+          "url": "https://www.nomu.com/mansion/id/FC4C8016/"
+        }
+      ],
+      "note": "引渡予定2027年5月。その他費用1,830円/月。",
+      "tracking": "掲載情報あり",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "price": 4480,
+          "state": "掲載情報あり",
+          "status": "居住中",
+          "note": "掲載元更新日 2026-12-17"
+        }
+      ]
+    },
+    {
+      "id": "diapalace-family-square-2-65",
+      "name": "ダイアパレスファミリースクエア川崎",
+      "district": "桜本2丁目",
+      "price": 3880,
+      "layout": "3LDK",
+      "area": 65.68,
+      "built": "1995-07",
+      "floor": 2,
+      "floors": 7,
+      "station": "川崎大師",
+      "walk": 23,
+      "management": 8150,
+      "repair": 16820,
+      "status": "空室",
+      "parking": "空きあり・17,000円/月",
+      "sourceUpdated": "2026-12-17",
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "HOME'S",
+          "url": "https://www.homes.co.jp/mansion/b-1357690021657/"
+        }
+      ],
+      "note": "",
+      "tracking": "掲載情報あり",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "price": 3880,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "掲載元更新日 2026-12-17"
+        }
+      ]
+    },
+    {
+      "id": "lexel-garden-tonomachi-3-68",
+      "name": "レクセルガーデン川崎殿町",
+      "district": "殿町1丁目",
+      "price": 4200,
+      "layout": "3LDK",
+      "area": 68.62,
+      "built": "2007-04",
+      "floor": 3,
+      "floors": 7,
+      "station": "小島新田",
+      "walk": 8,
+      "management": 12400,
+      "repair": 12830,
+      "status": "空室",
+      "parking": "要確認",
+      "sourceUpdated": "2026-11-22",
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "ノムコム",
+          "url": "https://www.nomu.com/mansion/id/RC470949/"
+        }
+      ],
+      "note": "掲載元更新日が古いため最新状況要確認。",
+      "tracking": "掲載情報あり",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "price": 4200,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "掲載元更新日 2026-11-22"
+        }
+      ]
+    },
+    {
+      "id": "island-breeze-2-67",
+      "name": "アイランドブリーズ",
+      "district": "小田栄2丁目",
+      "price": 4180,
+      "layout": "3LDK",
+      "area": 67.06,
+      "built": "2007-01",
+      "floor": 2,
+      "floors": 20,
+      "station": "小田栄",
+      "walk": 6,
+      "management": 15090,
+      "repair": 12070,
+      "status": "空室",
+      "parking": "空きあり・5,000円/月",
+      "sourceUpdated": "2026-12-17",
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "ナイス",
+          "url": "https://www.house.jp/kaitai/detail/01522231/013/"
+        },
+        {
+          "name": "長谷工",
+          "url": "https://www.haseko-chukai.com/detail/NCA09087/"
+        }
+      ],
+      "note": "長谷工の11月情報では居住中。より新しいナイスの空家表記を採用。その他1,056円/月。",
+      "tracking": "掲載情報あり",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "price": 4180,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "掲載元更新日 2026-12-17"
+        }
+      ]
+    },
+    {
+      "id": "century-kawasaki-minami-3-76",
+      "name": "センチュリー川崎南",
+      "district": "浜町2丁目",
+      "price": 3280,
+      "layout": "3LDK+S",
+      "area": 76.32,
+      "built": "2005-08",
+      "floor": 3,
+      "floors": 8,
+      "station": "浜川崎",
+      "walk": 7,
+      "management": 13700,
+      "repair": 10320,
+      "status": "居住中",
+      "parking": "要確認",
+      "sourceUpdated": null,
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "東急リバブル",
+          "url": "https://www.livable.co.jp/mansion/C14268Q68/"
+        }
+      ],
+      "note": "詳細ページ最新表示3,280万円。紹介文に2SLDK表記もあり、間取り要確認。町内会費300円/月。",
+      "tracking": "掲載情報あり",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "price": 3280,
+          "state": "掲載情報あり",
+          "status": "居住中",
+          "note": "掲載詳細確認・更新日要確認"
+        }
+      ]
+    },
+    {
+      "id": "ark-kawasaki-minami-2-84",
+      "name": "アークプラザ川崎南",
+      "district": "鋼管通4丁目",
+      "price": 3680,
+      "layout": "3LDK",
+      "area": 84.42,
+      "built": "2004-04",
+      "floor": 2,
+      "floors": 7,
+      "station": "浜川崎",
+      "walk": 7,
+      "management": 13300,
+      "repair": 25750,
+      "status": "居住中",
+      "parking": "専用使用権付き・無償（車種制限）",
+      "sourceUpdated": "2026-11-24",
+      "sources": [
+        {
+          "name": "Yahoo!不動産",
+          "url": "https://realestate.yahoo.co.jp/used/mansion/detail_corp/b0025728991/"
+        },
+        {
+          "name": "ニフティ不動産",
+          "url": "https://myhome.nifty.com/chuko-mansion/kanagawa/kawasakishikawasakiku_ct/detail_93f8c722337f370da9fc00cc03dbb0ba/"
+        }
+      ],
+      "note": "4LDK表記の旧掲載あり。最新詳細は3LDK。4階・5階とは別住戸。",
+      "right": "所有権",
+      "tracking": "掲載情報あり",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "price": 3680,
+          "state": "掲載情報あり",
+          "status": "居住中",
+          "note": "掲載元更新日 2026-11-24"
+        }
+      ]
+    },
+    {
+      "id": "greensia-kyomachi-8-71",
+      "name": "グリーンシア川崎京町",
+      "district": "京町3丁目",
+      "price": 4480,
+      "layout": "3LDK",
+      "area": 71.34,
+      "built": "2012-10",
+      "floor": 8,
+      "floors": 14,
+      "station": "川崎（バス16分）",
+      "walk": 1,
+      "management": 14830,
+      "repair": 9690,
+      "status": "要確認",
+      "parking": "空きあり・500〜6,900円/月",
+      "sourceUpdated": "2026-12-11",
+      "sources": [
+        {
+          "name": "goo住宅・不動産",
+          "url": "https://house.goo.ne.jp/buy/um/detail/1/14131/030Z22015771/042189009/x1030Z22015771.html"
+        }
+      ],
+      "note": "現況欄が空欄のため参考候補。徒歩はバス停から。CATV1,640円/月。",
+      "right": "所有権",
+      "tracking": "掲載情報あり",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "price": 4480,
+          "state": "現況要確認",
+          "status": "要確認",
+          "note": "掲載元更新日 2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "dearheim-kawasaki-2-68",
+      "name": "ディアハイム川崎",
+      "district": "渡田4丁目",
+      "price": 4098,
+      "layout": "3LDK",
+      "area": 68.82,
+      "built": "2001-05",
+      "floor": 2,
+      "floors": 7,
+      "station": "川崎新町",
+      "walk": 7,
+      "management": 11400,
+      "repair": 12390,
+      "status": "空室",
+      "parking": "空きあり・19,500〜21,500円/月（旧情報）",
+      "sourceUpdated": "2026-10-28",
+      "tracking": "掲載未確認",
+      "sources": [
+        {
+          "name": "Yahoo!不動産",
+          "url": "https://realestate.yahoo.co.jp/used/mansion/detail_corp/b0025050453/"
+        },
+        {
+          "name": "Yahoo!不動産",
+          "url": "https://realestate.yahoo.co.jp/used/mansion/detail_ag/4uOavsV2Z5mPAE6VxjDUPB/"
+        }
+      ],
+      "note": "10月の掲載情報のみ確認。最新掲載は見つからず、販売継続・成約とも未確認。",
+      "right": "所有権",
+      "history": [
+        {
+          "date": "2026-12-17",
+          "price": null,
+          "state": "掲載未確認",
+          "status": null,
+          "note": "旧掲載のみ・現在の販売状況未確認"
+        }
+      ]
     }
   ],
   "portals": [
