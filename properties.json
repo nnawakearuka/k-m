@@ -40,7 +40,14 @@
           "status": "空室",
           "note": "掲載元更新日 2026-12-17"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.504459,
+        "lng": 139.702057,
+        "accuracy": "building",
+        "address": "神奈川県川崎市川崎区浅田4丁目16-6",
+        "source": "https://sumnara.jp/mansion/143817"
+      }
     },
     {
       "id": "angel-7-6668",
@@ -80,7 +87,14 @@
           "status": "空室",
           "note": "掲載元更新日 2026-11-17"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.524223,
+        "lng": 139.738129,
+        "accuracy": "building",
+        "address": "神奈川県川崎市川崎区四谷下町25-5",
+        "source": "https://sumnara.jp/mansion/144325"
+      }
     },
     {
       "id": "lions-minami-9-522",
@@ -116,7 +130,14 @@
           "status": "居住中",
           "note": "掲載元更新日不明"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.508904,
+        "lng": 139.702393,
+        "accuracy": "building",
+        "address": "神奈川県川崎市川崎区浅田2丁目3-12",
+        "source": "https://sumnara.jp/mansion/143867"
+      }
     },
     {
       "id": "lions-kyomachi-1-7003",
@@ -156,7 +177,14 @@
           "status": "居住中",
           "note": "掲載元更新日 2026-11-09"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.517593,
+        "lng": 139.693008,
+        "accuracy": "building",
+        "address": "神奈川県川崎市川崎区京町1丁目12-15",
+        "source": "https://sumnara.jp/mansion/143785"
+      }
     },
     {
       "id": "ecrin-6-5794",
@@ -196,7 +224,14 @@
           "status": "空室",
           "note": "掲載元更新日 2026-09-24"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.524411,
+        "lng": 139.722141,
+        "accuracy": "district",
+        "address": "神奈川県川崎市川崎区藤崎4丁目16-10",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/14131005004.html"
+      }
     },
     {
       "id": "graneagle-2-5769",
@@ -236,7 +271,14 @@
           "status": "空室",
           "note": "掲載元更新日不明"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.527475,
+        "lng": 139.726357,
+        "accuracy": "district",
+        "address": "神奈川県川崎市川崎区観音1丁目10-22",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/14131006001.html"
+      }
     },
     {
       "id": "sangrace-2-768",
@@ -272,7 +314,14 @@
           "status": "空室",
           "note": "掲載元更新日 2026-12-16"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.527536,
+        "lng": 139.734512,
+        "accuracy": "district",
+        "address": "神奈川県川崎市川崎区四谷上町12-26",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/141310080.html"
+      }
     },
     {
       "id": "lions-daishi-3-6785",
@@ -312,7 +361,14 @@
           "status": "居住中",
           "note": "掲載元更新日 2026-12-11"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.526138,
+        "lng": 139.727158,
+        "accuracy": "building",
+        "address": "神奈川県川崎市川崎区観音1丁目13-10",
+        "source": "https://sumnara.jp/mansion/143868"
+      }
     },
     {
       "id": "nice-wing-1-6661",
@@ -352,7 +408,14 @@
           "status": "空室",
           "note": "掲載元更新日 2026-11-23"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.520868,
+        "lng": 139.7102,
+        "accuracy": "district",
+        "address": "神奈川県川崎市川崎区大島上町",
+        "source": "https://qchizu.jp/data/addresses/pages/%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C/%E5%B7%9D%E5%B4%8E%E5%B8%82%E5%B7%9D%E5%B4%8E%E5%8C%BA/%E5%A4%A7%E5%B3%B6%E4%B8%8A%E7%94%BA/"
+      }
     },
     {
       "id": "arc-4-7625",
@@ -392,7 +455,14 @@
           "status": "空室",
           "note": "掲載元更新日不明"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.512276,
+        "lng": 139.714218,
+        "accuracy": "building",
+        "address": "神奈川県川崎市川崎区鋼管通4丁目8-21",
+        "source": "https://sumnara.jp/mansion/143858"
+      }
     },
     {
       "id": "mark-3-7389",
@@ -432,7 +502,14 @@
           "status": "要確認",
           "note": "掲載元更新日 2026-11-30"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.527142,
+        "lng": 139.729721,
+        "accuracy": "building",
+        "address": "神奈川県川崎市川崎区観音2丁目14-8",
+        "source": "https://sumnara.jp/mansion/143764"
+      }
     },
     {
       "id": "nice-hatcho-2-6383",
@@ -472,7 +549,14 @@
           "status": "要確認",
           "note": "掲載元更新日不明"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.523355,
+        "lng": 139.689986,
+        "accuracy": "district",
+        "address": "神奈川県川崎市川崎区下並木78-2",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/141311110.html"
+      }
     },
     {
       "id": "lexio-sakuragawa-11-66",
@@ -508,7 +592,14 @@
           "status": "居住中",
           "note": "掲載元更新日 2026-12-14"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.517457,
+        "lng": 139.719757,
+        "accuracy": "district",
+        "address": "神奈川県川崎市川崎区浜町3丁目2-14",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/14131052003.html"
+      }
     },
     {
       "id": "clio-kawasaki-6-4-66",
@@ -544,7 +635,14 @@
           "status": "居住中",
           "note": "掲載元更新日 2026-12-17"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.507317,
+        "lng": 139.706757,
+        "accuracy": "building",
+        "address": "神奈川県川崎市川崎区小田7丁目1-1",
+        "source": "https://sumnara.jp/mansion/144015"
+      }
     },
     {
       "id": "clio-kawasaki-6-8-66",
@@ -584,7 +682,14 @@
           "status": "空室",
           "note": "掲載元更新日 2026-12-13"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.507317,
+        "lng": 139.706757,
+        "accuracy": "building",
+        "address": "神奈川県川崎市川崎区小田7丁目1-1",
+        "source": "https://sumnara.jp/mansion/144015"
+      }
     },
     {
       "id": "clio-daishi-higashi-1-14-78",
@@ -620,7 +725,14 @@
           "status": "居住中",
           "note": "掲載元更新日 2026-12-17"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.536903,
+        "lng": 139.739334,
+        "accuracy": "building",
+        "address": "神奈川県川崎市川崎区大師河原2丁目4-13",
+        "source": "https://sumnara.jp/mansion/143762"
+      }
     },
     {
       "id": "ark-kawasaki-minami-5-76",
@@ -656,7 +768,14 @@
           "status": "空室",
           "note": "掲載元更新日 2026-12-11"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.512276,
+        "lng": 139.714218,
+        "accuracy": "building",
+        "address": "神奈川県川崎市川崎区鋼管通4丁目8-21",
+        "source": "https://sumnara.jp/mansion/143858"
+      }
     },
     {
       "id": "grancity-parkside-3-77",
@@ -696,7 +815,14 @@
           "status": "空室",
           "note": "掲載元更新日 2026-12-10"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.511326,
+        "lng": 139.707901,
+        "accuracy": "building",
+        "address": "神奈川県川崎市川崎区小田5丁目16-1",
+        "source": "https://sumnara.jp/mansion/144179"
+      }
     },
     {
       "id": "ogar-kawasaki-2-2-79",
@@ -732,7 +858,14 @@
           "status": "空室",
           "note": "掲載元更新日 2026-12-11"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.508396,
+        "lng": 139.706604,
+        "accuracy": "building",
+        "address": "神奈川県川崎市川崎区小田6丁目16-7",
+        "source": "https://sumnara.jp/mansion/143827"
+      }
     },
     {
       "id": "kawasaki-island-suite-1-66",
@@ -768,7 +901,14 @@
           "status": "居住中",
           "note": "掲載元更新日 2026-12-17"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.515194,
+        "lng": 139.707886,
+        "accuracy": "building",
+        "address": "神奈川県川崎市川崎区小田栄2丁目2-2",
+        "source": "https://sumnara.jp/mansion/143728"
+      }
     },
     {
       "id": "diapalace-family-square-2-65",
@@ -804,7 +944,14 @@
           "status": "空室",
           "note": "掲載元更新日 2026-12-17"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.521702,
+        "lng": 139.725539,
+        "accuracy": "district",
+        "address": "神奈川県川崎市川崎区桜本2丁目38-10",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/14131051002.html"
+      }
     },
     {
       "id": "lexel-garden-tonomachi-3-68",
@@ -840,7 +987,14 @@
           "status": "空室",
           "note": "掲載元更新日 2026-11-22"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.540802,
+        "lng": 139.743459,
+        "accuracy": "district",
+        "address": "神奈川県川崎市川崎区殿町1丁目20-17",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/14131018001.html"
+      }
     },
     {
       "id": "island-breeze-2-67",
@@ -880,7 +1034,14 @@
           "status": "空室",
           "note": "掲載元更新日 2026-12-17"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.513671,
+        "lng": 139.708781,
+        "accuracy": "district",
+        "address": "神奈川県川崎市川崎区小田栄2丁目1-5",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/14131056002.html"
+      }
     },
     {
       "id": "century-kawasaki-minami-3-76",
@@ -916,7 +1077,14 @@
           "status": "居住中",
           "note": "掲載詳細確認・更新日要確認"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.512878,
+        "lng": 139.715714,
+        "accuracy": "building",
+        "address": "神奈川県川崎市川崎区浜町2丁目12-8",
+        "source": "https://sumnara.jp/mansion/143775"
+      }
     },
     {
       "id": "ark-kawasaki-minami-2-84",
@@ -956,7 +1124,14 @@
           "status": "居住中",
           "note": "掲載元更新日 2026-11-24"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.512276,
+        "lng": 139.714218,
+        "accuracy": "building",
+        "address": "神奈川県川崎市川崎区鋼管通4丁目8-21",
+        "source": "https://sumnara.jp/mansion/143858"
+      }
     },
     {
       "id": "greensia-kyomachi-8-71",
@@ -992,7 +1167,14 @@
           "status": "要確認",
           "note": "掲載元更新日 2026-12-11"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.508879,
+        "lng": 139.696892,
+        "accuracy": "district",
+        "address": "神奈川県川崎市川崎区京町3丁目20-1",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/14131113003.html"
+      }
     },
     {
       "id": "dearheim-kawasaki-2-68",
@@ -1032,7 +1214,14 @@
           "status": null,
           "note": "旧掲載のみ・現在の販売状況未確認"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.518208,
+        "lng": 139.702454,
+        "accuracy": "building",
+        "address": "神奈川県川崎市川崎区渡田4丁目5-4",
+        "source": "https://sumnara.jp/mansion/02455"
+      }
     }
   ],
   "portals": [
