@@ -1,0 +1,396 @@
+{
+  "updated": "2026-12-17",
+  "scope": "川崎市川崎区",
+  "properties": [
+    {
+      "id": "reverence-4-63",
+      "name": "リベレンス川崎南",
+      "district": "浅田4丁目",
+      "price": 2800,
+      "layout": "3LDK",
+      "area": 63,
+      "built": "2006-05",
+      "floor": 4,
+      "floors": 7,
+      "station": "武蔵白石",
+      "walk": 10,
+      "management": 12000,
+      "repair": 14150,
+      "status": "空室",
+      "parking": "空きあり・15,000円/月",
+      "sourceUpdated": "2026-12-17",
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "HOME'S",
+          "url": "https://www.homes.co.jp/mansion/b-1041110071188/"
+        },
+        {
+          "name": "ニフティ不動産",
+          "url": "https://myhome.nifty.com/chuko-mansion/kanagawa/kawasakishikawasakiku_ct/detail_65ab010d3d2033e695ab2bde24bd5ed9/"
+        }
+      ],
+      "note": "同一条件で価格差のある掲載あり。売主掲載を採用。"
+    },
+    {
+      "id": "angel-7-6668",
+      "name": "エンゼルブレッサ川崎四谷",
+      "district": "四谷下町",
+      "price": 2850,
+      "layout": "3LDK",
+      "area": 66.68,
+      "built": "2000-03",
+      "floor": 7,
+      "floors": 7,
+      "station": "大師橋",
+      "walk": 25,
+      "management": 9900,
+      "repair": 13340,
+      "status": "空室",
+      "parking": "空きあり・その他費用4,510円/月",
+      "sourceUpdated": "2026-11-17",
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "相鉄不動産販売",
+          "url": "https://www.sotetsu-re.co.jp/buy/view/OBG47253"
+        },
+        {
+          "name": "ナイス",
+          "url": "https://www.house.jp/kaitai/list.php?city_cd=14131&kd=05&price=2500-3000"
+        }
+      ],
+      "note": "掲載元の更新日が古いため販売状況要確認。"
+    },
+    {
+      "id": "lions-minami-9-522",
+      "name": "ライオンズプラザ川崎南",
+      "district": "浅田2丁目",
+      "price": 3280,
+      "layout": "3DK",
+      "area": 52.2,
+      "built": "1994-11",
+      "floor": 9,
+      "floors": 10,
+      "station": "小田栄",
+      "walk": 11,
+      "management": 15900,
+      "repair": 18390,
+      "status": "居住中",
+      "parking": "空きなし",
+      "sourceUpdated": null,
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "住友不動産ステップ",
+          "url": "https://www.stepon.co.jp/mansion/detail_160L3077/"
+        }
+      ],
+      "note": "居住中のため引渡し時期は要確認。"
+    },
+    {
+      "id": "lions-kyomachi-1-7003",
+      "name": "ライオンズスクエア川崎京町",
+      "district": "京町1丁目",
+      "price": 3480,
+      "layout": "3LDK",
+      "area": 70.03,
+      "built": "2003-03",
+      "floor": 1,
+      "floors": 7,
+      "station": "鶴見市場",
+      "walk": 9,
+      "management": 12000,
+      "repair": 39327,
+      "status": "居住中",
+      "parking": "空きなし",
+      "sourceUpdated": "2026-11-09",
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "住友不動産ステップ",
+          "url": "https://www.stepon.co.jp/mansion/detail_160L3085/"
+        },
+        {
+          "name": "SUUMO",
+          "url": "https://suumo.jp/library/tf_14/sc_14131/to_1001536612/?bs=011"
+        }
+      ],
+      "note": "下水道施設に関する地上権の記載あり。"
+    },
+    {
+      "id": "ecrin-6-5794",
+      "name": "エクラン川崎藤崎",
+      "district": "藤崎4丁目",
+      "price": 3780,
+      "layout": "3LDK",
+      "area": 57.94,
+      "built": "1999-02",
+      "floor": 6,
+      "floors": 7,
+      "station": "川崎大師",
+      "walk": 18,
+      "management": 10900,
+      "repair": 12900,
+      "status": "空室",
+      "parking": "敷地内・22,000円/月（空き要確認）",
+      "sourceUpdated": "2026-09-24",
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "goo住宅・不動産",
+          "url": "https://house.goo.ne.jp/buy/um/detail/4/14131/1481420000494/148142/x41481420000494.html"
+        },
+        {
+          "name": "goo住宅・不動産",
+          "url": "https://house.goo.ne.jp/buy/um/detail/1/14131/030Z21747783/085630000/x1030Z21747783.html"
+        }
+      ],
+      "note": "古い掲載情報。現況・価格・販売状況要再確認。"
+    },
+    {
+      "id": "graneagle-2-5769",
+      "name": "グランイーグル川崎大師",
+      "district": "観音1丁目",
+      "price": 3798,
+      "layout": "3LDK",
+      "area": 57.69,
+      "built": "2001-04",
+      "floor": 2,
+      "floors": 7,
+      "station": "川崎大師",
+      "walk": 14,
+      "management": 11500,
+      "repair": 17880,
+      "status": "空室",
+      "parking": null,
+      "sourceUpdated": null,
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "東急リバブル",
+          "url": "https://www.livable.co.jp/mansion/C1426XD43/"
+        },
+        {
+          "name": "ナイス",
+          "url": "https://www.house.jp/kaitai/list.php?city_cd=14131&kd=08&price=3500-4000"
+        }
+      ],
+      "note": "掲載日時が古い可能性あり。"
+    },
+    {
+      "id": "sangrace-2-768",
+      "name": "サングレイス川崎エアリーステージ",
+      "district": "四谷上町",
+      "price": 3980,
+      "layout": "3LDK",
+      "area": 76.8,
+      "built": "2002-05",
+      "floor": 2,
+      "floors": 7,
+      "station": "東門前",
+      "walk": 15,
+      "management": 10750,
+      "repair": 20740,
+      "status": "空室",
+      "parking": null,
+      "sourceUpdated": "2026-12-16",
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "東急リバブル",
+          "url": "https://www.livable.co.jp/mansion/C1426Y426/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "lions-daishi-3-6785",
+      "name": "ライオンズマンション川崎大師公園南",
+      "district": "観音1丁目",
+      "price": 3980,
+      "layout": "3LDK",
+      "area": 67.85,
+      "built": "1999-02",
+      "floor": 3,
+      "floors": 7,
+      "station": "川崎大師",
+      "walk": 16,
+      "management": 10400,
+      "repair": 17440,
+      "status": "居住中",
+      "parking": null,
+      "sourceUpdated": "2026-12-11",
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "東急リバブル",
+          "url": "https://www.livable.co.jp/mansion/C1426XE33/"
+        },
+        {
+          "name": "ニフティ不動産",
+          "url": "https://myhome.nifty.com/chuko-mansion/kanagawa/kawasakishikawasakiku_ct/detail_df0052de9dbe32f88b593dafdedd7ac3/"
+        }
+      ],
+      "note": "引渡しは2027年5月下旬の記載あり。"
+    },
+    {
+      "id": "nice-wing-1-6661",
+      "name": "ナイスステージ川崎ウイング",
+      "district": "大島上町",
+      "price": 3998,
+      "layout": "3LDK",
+      "area": 66.61,
+      "built": "2002-08",
+      "floor": 1,
+      "floors": 7,
+      "station": "小田栄",
+      "walk": 10,
+      "management": 9330,
+      "repair": 19980,
+      "status": "空室",
+      "parking": "空きあり・6,000〜20,000円/月",
+      "sourceUpdated": "2026-11-23",
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "住友不動産ステップ",
+          "url": "https://www.stepon.co.jp/mansion/detail_160L3049/"
+        },
+        {
+          "name": "SUUMO",
+          "url": "https://suumo.jp/ms/chuko/kanagawa/sc_kawasakishikawasaki/nc_21228802/"
+        }
+      ],
+      "note": "その他月額1,360円の記載あり。引渡し条件要確認。"
+    },
+    {
+      "id": "arc-4-7625",
+      "name": "アークプラザ川崎南",
+      "district": "鋼管通4丁目",
+      "price": 3999,
+      "layout": "3LDK",
+      "area": 76.25,
+      "built": "2004-04",
+      "floor": 4,
+      "floors": 7,
+      "station": "浜川崎",
+      "walk": 7,
+      "management": 12000,
+      "repair": 20590,
+      "status": "空室",
+      "parking": "専用使用権・無償（条件要確認）",
+      "sourceUpdated": null,
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "HOME'S",
+          "url": "https://www.homes.co.jp/mansion/b-1019810024969/"
+        },
+        {
+          "name": "長谷工の仲介",
+          "url": "https://www.haseko-chukai.com/detail/NCA09074/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "mark-3-7389",
+      "name": "マークウィング川崎",
+      "district": "観音2丁目",
+      "price": 4280,
+      "layout": "3LDK",
+      "area": 73.89,
+      "built": "2015-02",
+      "floor": 3,
+      "floors": 7,
+      "station": "川崎大師",
+      "walk": 14,
+      "management": 9700,
+      "repair": 11830,
+      "status": "要確認",
+      "parking": null,
+      "sourceUpdated": "2026-11-30",
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "SUUMO",
+          "url": "https://suumo.jp/ms/chuko/kanagawa/sc_kawasakishikawasaki/nc_22135493/"
+        },
+        {
+          "name": "ニフティ不動産",
+          "url": "https://myhome.nifty.com/chuko-mansion/kanagawa/kawasakishikawasakiku_ct/detail_651df5cb935135179eb11fd0adcb7373/"
+        }
+      ],
+      "note": "現況の明示を確認できないため参考候補。"
+    },
+    {
+      "id": "nice-hatcho-2-6383",
+      "name": "ナイスアーバン川崎八丁畷",
+      "district": "下並木",
+      "price": 4480,
+      "layout": "3LDK",
+      "area": 63.83,
+      "built": "1995-03",
+      "floor": 2,
+      "floors": null,
+      "station": "八丁畷",
+      "walk": 6,
+      "management": 14580,
+      "repair": null,
+      "status": "要確認",
+      "parking": null,
+      "sourceUpdated": null,
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "三井のリハウス",
+          "url": "https://www.rehouse.co.jp/buy/theme/price/4000/mansion/prefecture/14/city/14131/"
+        },
+        {
+          "name": "goo住宅・不動産",
+          "url": "https://house.goo.ne.jp/buy/um/detail/1/14131/030Z21758185/006050875/x1030Z21758185.html"
+        }
+      ],
+      "note": "現況と修繕積立金を未確認。参考候補。"
+    }
+  ],
+  "portals": [
+    {
+      "name": "ニフティ不動産",
+      "url": "https://myhome.nifty.com/chuko-mansion/kanagawa/kawasakishikawasakiku_ct/"
+    },
+    {
+      "name": "goo住宅・不動産",
+      "url": "https://house.goo.ne.jp/buy/um/special/2009/area_kanagawa/14131.html"
+    },
+    {
+      "name": "SUUMO",
+      "url": "https://suumo.jp/ms/chuko/kanagawa/sc_kawasakishikawasaki/"
+    },
+    {
+      "name": "HOME'S",
+      "url": "https://www.homes.co.jp/mansion/chuko/kanagawa/kawasaki_kawasaki-city/list/"
+    },
+    {
+      "name": "アットホーム",
+      "url": "https://www.athome.co.jp/"
+    },
+    {
+      "name": "東急リバブル",
+      "url": "https://www.livable.co.jp/kounyu/chuko-mansion/kanagawa/a14131/"
+    },
+    {
+      "name": "三井のリハウス",
+      "url": "https://www.rehouse.co.jp/buy/mansion/prefecture/14/city/14131/"
+    },
+    {
+      "name": "住友不動産ステップ",
+      "url": "https://www.stepon.co.jp/mansion/area_14/list_14_131/cs_01_04/"
+    },
+    {
+      "name": "ナイス",
+      "url": "https://www.house.jp/"
+    }
+  ]
+}
