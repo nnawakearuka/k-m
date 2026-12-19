@@ -33,7 +33,7 @@ dialog{color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:
 <body>
 <header><div class="head"><div class="brand">k<b>-</b>m</div><div class="head-right"><span><i class="dot"></i>更新 <time id="updated">—</time></span></div></div></header>
 <main>
-<nav class="section-tabs" aria-label="メインメニュー"><a href="./index.html" aria-current="page">マンション</a><a href="./parking.html">月極駐車場</a></nav>
+<nav class="section-tabs" aria-label="メインメニュー"><a href="./index.html" aria-current="page">マンション</a><a href="./parking.html">月極駐車場</a><a href="./history.html">価格推移</a></nav>
 <h1>物件一覧</h1>
 <p class="subtitle">川崎市川崎区 ・ 中古マンション ・ 3DK以上・2LDK+S ・ 所有権</p>
 <section class="stats" aria-label="表示中の集計">
@@ -55,7 +55,7 @@ dialog{color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:
 <details class="panel bottom"><summary>検索対象サイト・参考リンク</summary><div class="links" id="portals"></div><div class="links"><a href="https://www.mansion-review.jp/" target="_blank" rel="noopener noreferrer">マンションレビュー</a><a href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noopener noreferrer">不動産情報ライブラリ</a><a href="https://library.smtrc.jp/" target="_blank" rel="noopener noreferrer">マンションライブラリー</a></div><p class="foot">全件取得を保証するものではありません。物件情報は掲載元へのリンクから確認してください。</p></details>
 <footer class="foot"><p>日次調査の記録。価格は売出価格で、成約価格ではありません。管理費・修繕積立金の合計には駐車場やその他費用は含まれません。</p><p>お気に入りは使用中のブラウザ内に保存されます。</p></footer>
 </main>
-<dialog id="history-dialog" aria-labelledby="history-title"><div class="dialog-head"><div><h2 id="history-title"></h2><p id="history-subtitle"></p></div><button type="button" class="btn" id="close-history">閉じる</button></div><div class="dialog-body"><div class="history-summary" id="history-summary"></div><canvas id="history-chart" class="history-chart" width="620" height="180" aria-label="確認した売出価格の日次推移" role="img"></canvas><div id="history-body"></div><p class="history-note">掲載情報を確認できなかった日は価格を空欄にします。掲載終了は成約を意味しません。過去分は調査開始日から蓄積します。</p></div></dialog>
+<dialog id="history-dialog" aria-labelledby="history-title"><div class="dialog-head"><div><h2 id="history-title"></h2><p id="history-subtitle"></p></div><button type="button" class="btn" id="close-history">閉じる</button></div><div class="dialog-body"><div class="history-summary" id="history-summary"></div><canvas id="history-chart" class="history-chart" width="620" height="180" aria-label="確認した売出価格の日次推移" role="img"></canvas><p><a class="btn" id="history-comparison" href="./history.html">価格推移グラフで比較</a></p><div id="history-body"></div><p class="history-note">掲載情報を確認できなかった日は価格を空欄にします。掲載終了は成約を意味しません。過去分は調査開始日から蓄積します。</p></div></dialog>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 "use strict";
@@ -88,7 +88,7 @@ function render(){
 }
 function showHistory(p){
  const rows=history(p),prices=confirmed(p),first=prices[0],last=prices.at(-1),change=diff(p);
- $("history-title").textContent=p.name;
+ $("history-title").textContent=p.name;$("history-comparison").href="./history.html?kind=property&id="+encodeURIComponent(p.id);
  $("history-subtitle").textContent=p.district+" ・ "+p.floor+"階 ・ "+p.area+"㎡";
  $("history-summary").innerHTML=[["初回価格",first?fmt(first.price)+"万円":"—"],["最終確認価格",last?fmt(last.price)+"万円":"—"],["初回比",change==null?"—":(change>0?"+":"")+fmt(change)+"万円"]].map(([a,b])=>'<div><small>'+h(a)+'</small><strong>'+h(b)+'</strong></div>').join("");
  $("history-body").innerHTML='<table class="history-table"><thead><tr><th>調査日</th><th>価格（万円）</th><th>確認結果</th><th>備考</th></tr></thead><tbody>'+[...rows].reverse().map(r=>'<tr><td>'+h(r.date)+'</td><td>'+(Number.isFinite(r.price)?fmt(r.price):'—')+'</td><td>'+h(r.state)+(r.status?' / '+h(r.status):'')+'</td><td>'+h(r.note||'—')+'</td></tr>').join("")+'</tbody></table>';
@@ -171,7 +171,7 @@ function originProperty(){return shown.find(p=>p.id===mapSelectedId&&locationFor
 function straightMeters(a,b){const rad=Math.PI/180,lat=(b.lat-a.lat)*rad,lon=(b.lng-a.lng)*rad,s=Math.sin(lat/2)**2+Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin(lon/2)**2;return 6371000*2*Math.asin(Math.sqrt(Math.min(1,s)))}
 function distanceInfo(a,b){const m=straightMeters(a,b),district=a.accuracy==="district"||b.accuracy==="district",approx=district||b.accuracy==="block";const step=district?100:10;return {m,district,approx,label:(district?"概算 ":"約 ")+(m<step?(district?"100m未満":"10m未満"):fmt(Math.round(m/step)*step)+"m")}}
 function walkingLink(p,l,lot){if(l.accuracy!=="building"||!/(?:丁目\d+[-−ー]\d+|\d+[-−ー]\d+[-−ー]\d+)$/.test(lot.address))return "";return safeMapLink("https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(l.lat+","+l.lng)+"&destination="+encodeURIComponent(lot.address)+"&travelmode=walking","徒歩ルート（外部）")}
-function parkingPopup(lots){const p=originProperty(),l=p&&locationFor(p);return '<div class="map-popup parking-popup">'+lots.map(lot=>{const pl=lot.location,d=l&&distanceInfo(l,pl);return '<div class="popup-unit"><h3>'+h(lot.name)+'</h3><strong>'+h(parkingPrice(lot))+'/月</strong><br>'+h(lot.status)+'<br>'+h(lot.address)+'<br><span class="secondary">'+h(parkingPrecision(pl))+'</span>'+(d?'<p>基準：'+h(p.name)+'<br>直線距離 '+h(d.label)+(d.district?'（町丁目中心を使用）':'')+'</p>':'')+safeMapLink(lot.url,"掲載元")+' · '+safeMapLink(pl.source,"座標出典")+(d&&walkingLink(p,l,lot)?' · '+walkingLink(p,l,lot):'')+'</div>'}).join("")+'</div>'}
+function parkingPopup(lots){const p=originProperty(),l=p&&locationFor(p);return '<div class="map-popup parking-popup">'+lots.map(lot=>{const pl=lot.location,d=l&&distanceInfo(l,pl);return '<div class="popup-unit"><h3>'+h(lot.name)+'</h3><strong>'+h(parkingPrice(lot))+'/月</strong><br>'+h(lot.status)+'<br>'+h(lot.address)+'<br><span class="secondary">'+h(parkingPrecision(pl))+'</span>'+(d?'<p>基準：'+h(p.name)+'<br>直線距離 '+h(d.label)+(d.district?'（町丁目中心を使用）':'')+'</p>':'')+safeMapLink(lot.url,"掲載元")+' · <a href="./history.html?kind=parking&amp;id='+encodeURIComponent(lot.id)+'">賃料推移</a> · '+safeMapLink(pl.source,"座標出典")+(d&&walkingLink(p,l,lot)?' · '+walkingLink(p,l,lot):'')+'</div>'}).join("")+'</div>'}
 function updateParkingOverlay(){
  if(!kmMap||!parkingLayer)return;
  const enabled=$("parking-overlay").checked,allLots=availableLots(),located=allLots.filter(p=>validParkingLocation(p.location));
@@ -196,7 +196,7 @@ function updateParkingDistance(){
  if(!near.length){panel.innerHTML='<h3>'+h(p.name)+'</h3><p>距離を算出できる駐車場がありません。</p>';return}
  const selected=near.find(x=>x.lot.id===selectedParkingId)||near[0];selectedParkingId=selected.lot.id;
  if(selected.d.m>0)L.polyline([[l.lat,l.lng],[selected.lot.location.lat,selected.lot.location.lng]],{color:"#2259a7",weight:3,dashArray:"5 7",interactive:false}).addTo(parkingLineLayer);
- panel.innerHTML='<h3>'+h(p.name)+' 周辺の月極駐車場（直線距離順）</h3><p>表示は直線距離。町丁目中心を使う概算は実際の距離と大きく異なる場合があります。</p>'+near.slice(0,6).map(({lot,d})=>'<div class="parking-near-row"><button data-near-parking="'+h(lot.id)+'" type="button">'+h(lot.name)+'</button><span class="near-distance">'+h(d.label)+'</span><small>'+h(parkingPrice(lot)+'/月 ・ '+lot.status+' ・ '+parkingPrecision(lot.location))+' ・ '+safeMapLink(lot.url,"掲載元")+(walkingLink(p,l,lot)?' ・ '+walkingLink(p,l,lot):'')+'</small></div>').join("")+'<p>'+safeMapLink("https://nnawakearuka.github.io/k-m/parking.html","すべての月極駐車場を見る")+'</p>';
+ panel.innerHTML='<h3>'+h(p.name)+' 周辺の月極駐車場（直線距離順）</h3><p>表示は直線距離。町丁目中心を使う概算は実際の距離と大きく異なる場合があります。</p>'+near.slice(0,6).map(({lot,d})=>'<div class="parking-near-row"><button data-near-parking="'+h(lot.id)+'" type="button">'+h(lot.name)+'</button><span class="near-distance">'+h(d.label)+'</span><small>'+h(parkingPrice(lot)+'/月 ・ '+lot.status+' ・ '+parkingPrecision(lot.location))+' ・ '+safeMapLink(lot.url,"掲載元")+' ・ <a href="./history.html?kind=parking&amp;id='+encodeURIComponent(lot.id)+'">賃料推移</a>'+(walkingLink(p,l,lot)?' ・ '+walkingLink(p,l,lot):'')+'</small></div>').join("")+'<p>'+safeMapLink("https://nnawakearuka.github.io/k-m/parking.html","すべての月極駐車場を見る")+'</p>';
 }
 $("parking-overlay").addEventListener("change",()=>{if(kmMap&&viewMode!=="list"){updateParkingOverlay();fitMap()}});
 $("parking-origin").addEventListener("change",e=>{const key=e.target.value;selectedParkingId=null;selectMapRow(null,key||null);const marker=mapMarkers.get(key);if(marker){kmMap.setView(marker.getLatLng(),Math.max(15,kmMap.getZoom()));marker.openPopup()}});
