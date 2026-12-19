@@ -1730,6 +1730,148 @@
         "address": "神奈川県川崎市川崎区鋼管通3丁目2-5",
         "source": "https://sumnara.jp/mansion/143759"
       }
+    },
+    {
+      "id": "clio-kawasaki-kokandori-2-6615",
+      "name": "クリオ川崎鋼管通",
+      "district": "鋼管通3丁目",
+      "price": 4298,
+      "layout": "2LDK+S",
+      "area": 66.15,
+      "built": "2008-03",
+      "floor": 2,
+      "floors": 9,
+      "station": "浜川崎",
+      "walk": 7,
+      "management": 19750,
+      "repair": 14220,
+      "status": "空室",
+      "parking": "1区画使用可・無償（掲載上）",
+      "sourceUpdated": "2026-12-17",
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "ニフティ不動産",
+          "url": "https://myhome.nifty.com/chuko-mansion/kanagawa/kawasakishikawasakiku_ct/detail_ca03049dc3ae312baae1389648a1d820/"
+        },
+        {
+          "name": "SUUMO",
+          "url": "https://suumo.jp/ms/chuko/kanagawa/sc_kawasakishikawasaki/nc_22085633/"
+        }
+      ],
+      "note": "間取り条件拡張で登録。リフォーム完成時期・引渡し条件は要確認。",
+      "tracking": "掲載情報あり",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "price": 4298,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "ニフティ詳細で2階・66.15㎡・所有権・空家・4,298万円を確認（12/17更新）"
+        }
+      ],
+      "location": {
+        "lat": 35.513775,
+        "lng": 139.714828,
+        "accuracy": "building",
+        "address": "神奈川県川崎市川崎区鋼管通3丁目2-5",
+        "source": "https://sumnara.jp/mansion/143759"
+      }
+    },
+    {
+      "id": "clio-kawasaki-kokandori-9-6615",
+      "name": "クリオ川崎鋼管通",
+      "district": "鋼管通3丁目",
+      "price": 3680,
+      "layout": "2LDK+S",
+      "area": 66.15,
+      "built": "2008-03",
+      "floor": 9,
+      "floors": 9,
+      "station": "浜川崎",
+      "walk": 7,
+      "management": 19750,
+      "repair": 14220,
+      "status": "要確認",
+      "parking": "要確認",
+      "sourceUpdated": null,
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "ニフティ不動産",
+          "url": "https://myhome.nifty.com/chuko-mansion/kanagawa/kawasakishikawasakiku_ct/detail_3641c70e815032debb57652e417036cb/"
+        },
+        {
+          "name": "三井のリハウス",
+          "url": "https://www.rehouse.co.jp/buy/mansion/bkdetail/FWFBUA01/"
+        },
+        {
+          "name": "SUUMO",
+          "url": "https://suumo.jp/ms/chuko/kanagawa/sc_kawasakishikawasaki/nc_22128717/"
+        }
+      ],
+      "note": "建物一覧の売出掲載3,680万円と仲介会社の9階・66.15㎡掲載記録を照合。詳細再取得不可、現況・賃貸状況要確認。所有権は建物情報。",
+      "tracking": "掲載情報あり",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "price": 3680,
+          "state": "現況要確認",
+          "status": null,
+          "note": "ニフティ建物販売一覧の現行表示3,680万円。同一面積・間取り・価格の三井9階掲載記録と照合。詳細ページ再取得不可。"
+        }
+      ],
+      "location": {
+        "lat": 35.513775,
+        "lng": 139.714828,
+        "accuracy": "building",
+        "address": "神奈川県川崎市川崎区鋼管通3丁目2-5",
+        "source": "https://sumnara.jp/mansion/143759"
+      }
+    },
+    {
+      "id": "royal-city-kawasaki-daishi-5-7020",
+      "name": "ローヤルシティ川崎大師",
+      "district": "観音1丁目",
+      "price": 4280,
+      "layout": "2LDK+S",
+      "area": 70.2,
+      "built": "2007-06",
+      "floor": 5,
+      "floors": 7,
+      "station": "川崎大師",
+      "walk": 14,
+      "management": 15090,
+      "repair": 18090,
+      "status": "居住中",
+      "parking": "空きなし",
+      "sourceUpdated": "2026-12-19",
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "HOME'S",
+          "url": "https://www.homes.co.jp/mansion/b-37260190000028/"
+        },
+        {
+          "name": "ニフティ不動産",
+          "url": "https://myhome.nifty.com/chuko-mansion/kanagawa/kawasakishikawasakiku_ct/detail_6985c71fb0cb37d58c840bbc183e844a/"
+        },
+        {
+          "name": "SUUMO",
+          "url": "https://suumo.jp/ms/chuko/kanagawa/sc_kawasakishikawasaki/nc_22202505/"
+        }
+      ],
+      "note": "引渡し2027年5月下旬予定（HOME'S）。",
+      "tracking": "掲載情報あり",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "price": 4280,
+          "state": "掲載情報あり",
+          "status": "居住中",
+          "note": "HOME'Sで5階・70.2㎡・4,280万円・所有権・居住中、12/19更新を確認"
+        }
+      ]
     }
   ],
   "portals": [
