@@ -31,7 +31,7 @@ dialog{color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:
 <header><div class="head"><div class="brand">k<b>-</b>m</div><div class="head-right"><span><i class="dot"></i>更新 <time id="updated">—</time></span></div></div></header>
 <main>
 <h1>物件一覧</h1>
-<p class="subtitle">川崎市川崎区 ・ 中古マンション ・ 3DK以上 ・ 所有権</p>
+<p class="subtitle">川崎市川崎区 ・ 中古マンション ・ 3DK以上・2LDK+S ・ 所有権</p>
 <section class="stats" aria-label="表示中の集計">
 <div class="stat"><small>表示中</small><strong id="stat-count">—</strong></div><div class="stat"><small>掲載候補の最低価格</small><strong id="stat-price">—</strong></div><div class="stat"><small>掲載候補の平均価格</small><strong id="stat-average">—</strong></div><div class="stat"><small>空室（掲載上）</small><strong id="stat-vacant">—</strong></div>
 </section>
@@ -181,7 +181,7 @@ $("map-fit").addEventListener("click",fitMap);
 $("body").addEventListener("click",e=>{const b=e.target.closest("[data-map-id]");if(b)focusProperty(b.dataset.mapId)});
 try{const stored=localStorage.getItem("km-view");if(stored)setView(stored,false)}catch{}
 
-fetch("./properties.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>{stamp=data.updated;all=data.properties.filter(p=>archived(p)||(p.right==="所有権"&&/^[3-9]\d*(?:DK|LDK|K)/.test(p.layout)&&!["賃貸中","オーナーチェンジ"].includes(p.status)));$("updated").textContent=stamp;$("portals").innerHTML=data.portals.map(link).join("");render()}).catch(()=>{$("result-count").textContent="読み込みに失敗しました";$("body").innerHTML='<tr><td colspan="12" class="error">物件データを取得できませんでした。再読み込みしてください。</td></tr>'});
+fetch("./properties.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>{stamp=data.updated;all=data.properties.filter(p=>archived(p)||(p.right==="所有権"&&(/^(?:[3-9]|[1-9]\d+)(?:DK|LDK|K)/.test(p.layout)||/^2(?:SLDK|LDK\+(?:S|納戸|サービスルーム))/.test(String(p.layout).normalize("NFKC").replace(/\s/g,"")))&&!["賃貸中","オーナーチェンジ"].includes(p.status)));$("updated").textContent=stamp;$("portals").innerHTML=data.portals.map(link).join("");render()}).catch(()=>{$("result-count").textContent="読み込みに失敗しました";$("body").innerHTML='<tr><td colspan="12" class="error">物件データを取得できませんでした。再読み込みしてください。</td></tr>'});
 </script>
 </body>
 </html>
