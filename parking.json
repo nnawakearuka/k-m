@@ -1,0 +1,573 @@
+{
+  "updated": "2026-12-19",
+  "scope": "川崎市川崎区",
+  "lots": [
+    {
+      "id": "pking-743266",
+      "name": "月極駐車場 743266",
+      "town": "観音",
+      "address": "川崎市川崎区観音",
+      "min": 11000,
+      "max": 11000,
+      "status": "要問い合わせ",
+      "type": "平置き",
+      "vehicle": "ハイルーフ対応",
+      "fees": "要確認",
+      "source": "日本駐車場検索",
+      "url": "https://p-king.jp/detail/743266",
+      "sourceUpdated": null,
+      "basis": "掲載賃料（諸費用要確認）",
+      "note": "住所は町名まで",
+      "checked": "2026-12-19",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "min": 11000,
+          "max": 11000,
+          "status": "要問い合わせ",
+          "note": "掲載情報を確認。現地・管理会社への直接確認なし。"
+        }
+      ]
+    },
+    {
+      "id": "pking-175643",
+      "name": "月極駐車場 175643",
+      "town": "四谷上町",
+      "address": "川崎市川崎区四谷上町",
+      "min": 12100,
+      "max": 17050,
+      "status": "空き待ち",
+      "type": "機械式",
+      "vehicle": "小型・中型ロールーフ等",
+      "fees": "手数料33,000円・礼金1ヶ月",
+      "source": "日本駐車場検索",
+      "url": "https://p-king.jp/detail/175643",
+      "sourceUpdated": "2026-11-10",
+      "basis": "掲載賃料（諸費用要確認）",
+      "note": "",
+      "checked": "2026-12-19",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "min": 12100,
+          "max": 17050,
+          "status": "空き待ち",
+          "note": "掲載情報を確認。現地・管理会社への直接確認なし。"
+        }
+      ]
+    },
+    {
+      "id": "pd-PK000197535",
+      "name": "殿町三協駐車場",
+      "town": "殿町1丁目",
+      "address": "川崎市川崎区殿町1丁目18-1",
+      "min": 14039,
+      "max": 17279,
+      "status": "空き待ち",
+      "type": "平置き",
+      "vehicle": "ワンボックス",
+      "fees": "要確認",
+      "source": "Park Direct",
+      "url": "https://www.park-direct.jp/parkinglot/PK000197535",
+      "sourceUpdated": null,
+      "basis": "税込・管理料込み",
+      "note": "",
+      "checked": "2026-12-19",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "min": 14039,
+          "max": 17279,
+          "status": "空き待ち",
+          "note": "掲載情報を確認。現地・管理会社への直接確認なし。"
+        }
+      ]
+    },
+    {
+      "id": "pking-766525",
+      "name": "月極駐車場 766525",
+      "town": "鋼管通3丁目",
+      "address": "川崎市川崎区鋼管通3丁目",
+      "min": 15000,
+      "max": 15000,
+      "status": "要問い合わせ",
+      "type": "平置き",
+      "vehicle": "ハイルーフ対応（要確認）",
+      "fees": "手数料33,000円・礼金2ヶ月",
+      "source": "日本駐車場検索",
+      "url": "https://p-king.jp/detail/766525",
+      "sourceUpdated": "2026-10-05",
+      "basis": "掲載賃料（諸費用要確認）",
+      "note": "",
+      "checked": "2026-12-19",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "min": 15000,
+          "max": 15000,
+          "status": "要問い合わせ",
+          "note": "掲載情報を確認。現地・管理会社への直接確認なし。"
+        }
+      ]
+    },
+    {
+      "id": "pking-502014",
+      "name": "月極駐車場 502014",
+      "town": "小田",
+      "address": "川崎市川崎区小田",
+      "min": 15000,
+      "max": 15000,
+      "status": "要問い合わせ",
+      "type": "平置き",
+      "vehicle": "全長5,000mm・全幅2,100mm",
+      "fees": "手数料33,000円・保証金1ヶ月",
+      "source": "日本駐車場検索",
+      "url": "https://p-king.jp/detail/502014",
+      "sourceUpdated": "2026-09-07",
+      "basis": "掲載賃料（諸費用要確認）",
+      "note": "",
+      "checked": "2026-12-19",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "min": 15000,
+          "max": 15000,
+          "status": "要問い合わせ",
+          "note": "掲載情報を確認。現地・管理会社への直接確認なし。"
+        }
+      ]
+    },
+    {
+      "id": "pking-559043",
+      "name": "月極駐車場 559043",
+      "town": "殿町2丁目",
+      "address": "川崎市川崎区殿町2丁目",
+      "min": 15000,
+      "max": 15000,
+      "status": "要問い合わせ",
+      "type": "平置き",
+      "vehicle": "5,000×2,100×2,300mm・3,000kg",
+      "fees": "手数料33,000円・礼金16,500円・保証金15,000円",
+      "source": "日本駐車場検索",
+      "url": "https://p-king.jp/detail/559043",
+      "sourceUpdated": "2026-09-30",
+      "basis": "掲載賃料（諸費用要確認）",
+      "note": "",
+      "checked": "2026-12-19",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "min": 15000,
+          "max": 15000,
+          "status": "要問い合わせ",
+          "note": "掲載情報を確認。現地・管理会社への直接確認なし。"
+        }
+      ]
+    },
+    {
+      "id": "at-336359",
+      "name": "浅田4－8駐車場",
+      "town": "浅田4丁目",
+      "address": "川崎市川崎区浅田4-8",
+      "min": 15400,
+      "max": 17600,
+      "status": "要問い合わせ",
+      "type": "機械式",
+      "vehicle": "全長5,050/幅1,850/高1,550〜1,880mm・2,000kg",
+      "fees": "礼金1ヶ月・仲介手数料1ヶ月",
+      "source": "アットパーキング",
+      "url": "https://www.at-parking.jp/search/kanagawa/kawasaki-shi_kawasaki-ku/asada/336359.html",
+      "sourceUpdated": null,
+      "basis": "税込賃料",
+      "note": "",
+      "checked": "2026-12-19",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "min": 15400,
+          "max": 17600,
+          "status": "要問い合わせ",
+          "note": "掲載情報を確認。現地・管理会社への直接確認なし。"
+        }
+      ]
+    },
+    {
+      "id": "pking-650172",
+      "name": "月極駐車場 650172",
+      "town": "小田5丁目",
+      "address": "川崎市川崎区小田5丁目",
+      "min": 15400,
+      "max": 18700,
+      "status": "空きあり（掲載）",
+      "type": "機械式",
+      "vehicle": "大型車不可",
+      "fees": "手数料33,000円・礼金1ヶ月・保証金1ヶ月",
+      "source": "日本駐車場検索",
+      "url": "https://p-king.jp/detail/650172",
+      "sourceUpdated": null,
+      "basis": "掲載賃料（諸費用要確認）",
+      "note": "空きありの区画は18,700円。15,400円は要問い合わせ",
+      "checked": "2026-12-19",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "min": 15400,
+          "max": 18700,
+          "status": "空きあり（掲載）",
+          "note": "掲載情報を確認。現地・管理会社への直接確認なし。"
+        }
+      ]
+    },
+    {
+      "id": "pking-563565",
+      "name": "月極駐車場 563565",
+      "town": "四谷下町",
+      "address": "川崎市川崎区四谷下町",
+      "min": 16000,
+      "max": 16000,
+      "status": "要問い合わせ",
+      "type": "平置き",
+      "vehicle": "要確認",
+      "fees": "手数料33,000円・礼金36,958.9円",
+      "source": "日本駐車場検索",
+      "url": "https://p-king.jp/detail/563565",
+      "sourceUpdated": "2026-11-04",
+      "basis": "掲載賃料（諸費用要確認）",
+      "note": "",
+      "checked": "2026-12-19",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "min": 16000,
+          "max": 16000,
+          "status": "要問い合わせ",
+          "note": "掲載情報を確認。現地・管理会社への直接確認なし。"
+        }
+      ]
+    },
+    {
+      "id": "pd-PK000197659",
+      "name": "鋼管通市川駐車場",
+      "town": "鋼管通1丁目",
+      "address": "川崎市川崎区鋼管通1丁目8-6",
+      "min": 16199,
+      "max": 21599,
+      "status": "空き待ち",
+      "type": "平置き",
+      "vehicle": "16,199円は軽専用",
+      "fees": "初期費用37,000円（16,199円区画）",
+      "source": "Park Direct",
+      "url": "https://www.park-direct.jp/parkinglot/PK000197659",
+      "sourceUpdated": null,
+      "basis": "税込・管理料込み",
+      "note": "普通車向け区画は予算超過",
+      "checked": "2026-12-19",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "min": 16199,
+          "max": 21599,
+          "status": "空き待ち",
+          "note": "掲載情報を確認。現地・管理会社への直接確認なし。"
+        }
+      ]
+    },
+    {
+      "id": "pking-516107",
+      "name": "月極駐車場 516107",
+      "town": "渡田4丁目",
+      "address": "川崎市川崎区渡田4丁目",
+      "min": 17000,
+      "max": 17000,
+      "status": "要問い合わせ",
+      "type": "平置き",
+      "vehicle": "要確認",
+      "fees": "要確認",
+      "source": "日本駐車場検索",
+      "url": "https://p-king.jp/detail/516107",
+      "sourceUpdated": null,
+      "basis": "掲載賃料（諸費用要確認）",
+      "note": "",
+      "checked": "2026-12-19",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "min": 17000,
+          "max": 17000,
+          "status": "要問い合わせ",
+          "note": "掲載情報を確認。現地・管理会社への直接確認なし。"
+        }
+      ]
+    },
+    {
+      "id": "pking-557787",
+      "name": "月極駐車場 557787",
+      "town": "四谷上町",
+      "address": "川崎市川崎区四谷上町",
+      "min": 17000,
+      "max": 17000,
+      "status": "空き待ち",
+      "type": "平置き",
+      "vehicle": "車両制限確認",
+      "fees": "手数料33,000円・礼金1ヶ月・保証金1ヶ月",
+      "source": "日本駐車場検索",
+      "url": "https://p-king.jp/detail/557787",
+      "sourceUpdated": "2026-09-30",
+      "basis": "掲載賃料（諸費用要確認）",
+      "note": "",
+      "checked": "2026-12-19",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "min": 17000,
+          "max": 17000,
+          "status": "空き待ち",
+          "note": "掲載情報を確認。現地・管理会社への直接確認なし。"
+        }
+      ]
+    },
+    {
+      "id": "pd-PK000081662",
+      "name": "殿町5駐車場",
+      "town": "殿町2丁目",
+      "address": "川崎市川崎区殿町2丁目6-13",
+      "min": 17392,
+      "max": 18479,
+      "status": "要問い合わせ",
+      "type": "平置き",
+      "vehicle": "中型・ワンボックス",
+      "fees": "要確認",
+      "source": "Park Direct",
+      "url": "https://www.park-direct.jp/parkinglot/PK000081662",
+      "sourceUpdated": null,
+      "basis": "税込・管理料込み",
+      "note": "旧キャッシュの掲載情報。最新空きは要確認",
+      "checked": "2026-12-19",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "min": 17392,
+          "max": 18479,
+          "status": "要問い合わせ",
+          "note": "旧掲載情報。現時点の空き・価格は管理会社へ要確認。"
+        }
+      ]
+    },
+    {
+      "id": "at-343793",
+      "name": "川崎鋼管通第2",
+      "town": "鋼管通3丁目",
+      "address": "川崎市川崎区鋼管通3-14-6",
+      "min": 17600,
+      "max": 17600,
+      "status": "要問い合わせ",
+      "type": "平置き",
+      "vehicle": "全長5,000mm・全幅2,400mm",
+      "fees": "賃料17,600円＋保証委託料1,408円。手数料・初回保証料各17,600円",
+      "source": "アットパーキング",
+      "url": "https://www.at-parking.jp/search/kanagawa/kawasaki-shi_kawasaki-ku/kokandori/343793.html",
+      "sourceUpdated": null,
+      "basis": "掲載賃料（保証委託料別）",
+      "note": "保証委託料1,408円の支払周期は要確認。月額総額は確認できていない。",
+      "checked": "2026-12-19",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "min": 17600,
+          "max": 17600,
+          "status": "要問い合わせ",
+          "note": "掲載情報を確認。現地・管理会社への直接確認なし。"
+        }
+      ]
+    },
+    {
+      "id": "pking-243412",
+      "name": "月極駐車場 243412",
+      "town": "浅田2丁目",
+      "address": "川崎市川崎区浅田2丁目",
+      "min": 18000,
+      "max": 18000,
+      "status": "要問い合わせ",
+      "type": "平置き",
+      "vehicle": "要確認",
+      "fees": "手数料33,000円・礼金1ヶ月・保証金1ヶ月",
+      "source": "日本駐車場検索",
+      "url": "https://p-king.jp/detail/243412",
+      "sourceUpdated": "2026-11-12",
+      "basis": "掲載賃料（諸費用要確認）",
+      "note": "",
+      "checked": "2026-12-19",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "min": 18000,
+          "max": 18000,
+          "status": "要問い合わせ",
+          "note": "掲載情報を確認。現地・管理会社への直接確認なし。"
+        }
+      ]
+    },
+    {
+      "id": "pking-526923",
+      "name": "月極駐車場 526923",
+      "town": "四谷上町",
+      "address": "川崎市川崎区四谷上町",
+      "min": 18000,
+      "max": 18000,
+      "status": "空きあり（掲載）",
+      "type": "平置き",
+      "vehicle": "ハイルーフ対応（区画確認）",
+      "fees": "手数料33,000円・礼金1ヶ月・保証金1ヶ月",
+      "source": "日本駐車場検索",
+      "url": "https://p-king.jp/detail/526923",
+      "sourceUpdated": "2026-10-15",
+      "basis": "掲載賃料（諸費用要確認）",
+      "note": "掲載2台空き。住所町名まで",
+      "checked": "2026-12-19",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "min": 18000,
+          "max": 18000,
+          "status": "空きあり（掲載）",
+          "note": "掲載情報を確認。現地・管理会社への直接確認なし。"
+        }
+      ]
+    },
+    {
+      "id": "monthly-p-141296",
+      "name": "No.91駐車場",
+      "town": "観音1丁目",
+      "address": "川崎市川崎区観音1-7-",
+      "min": 18000,
+      "max": 18000,
+      "status": "要問い合わせ",
+      "type": "平置き",
+      "vehicle": "要確認",
+      "fees": "保証金1ヶ月・手数料1ヶ月＋税",
+      "source": "月極駐車場どっとこむ",
+      "url": "https://www.monthly-p.com/detail/141296/",
+      "sourceUpdated": "2026-09-24",
+      "basis": "掲載賃料（諸費用要確認）",
+      "note": "",
+      "checked": "2026-12-19",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "min": 18000,
+          "max": 18000,
+          "status": "要問い合わせ",
+          "note": "掲載情報を確認。現地・管理会社への直接確認なし。"
+        }
+      ]
+    },
+    {
+      "id": "pd-PK000081615",
+      "name": "藤崎121駐車場",
+      "town": "藤崎2丁目",
+      "address": "川崎市川崎区藤崎2丁目12-11",
+      "min": 18479,
+      "max": 18479,
+      "status": "空き待ち",
+      "type": "平置き",
+      "vehicle": "中型車",
+      "fees": "要確認",
+      "source": "Park Direct",
+      "url": "https://www.park-direct.jp/parkinglot/PK000081615",
+      "sourceUpdated": null,
+      "basis": "税込・管理料込み",
+      "note": "",
+      "checked": "2026-12-19",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "min": 18479,
+          "max": 18479,
+          "status": "空き待ち",
+          "note": "掲載情報を確認。現地・管理会社への直接確認なし。"
+        }
+      ]
+    },
+    {
+      "id": "pking-258331",
+      "name": "月極駐車場 258331",
+      "town": "観音2丁目",
+      "address": "川崎市川崎区観音2丁目",
+      "min": 18700,
+      "max": 18700,
+      "status": "空きあり（掲載）",
+      "type": "機械式",
+      "vehicle": "区画サイズ要確認",
+      "fees": "要確認",
+      "source": "日本駐車場検索",
+      "url": "https://p-king.jp/detail/258331",
+      "sourceUpdated": null,
+      "basis": "掲載賃料（諸費用要確認）",
+      "note": "掲載上複数台空き",
+      "checked": "2026-12-19",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "min": 18700,
+          "max": 18700,
+          "status": "空きあり（掲載）",
+          "note": "掲載情報を確認。現地・管理会社への直接確認なし。"
+        }
+      ]
+    },
+    {
+      "id": "pd-PK000161607",
+      "name": "竹内駐車場",
+      "town": "桜本2丁目",
+      "address": "川崎市川崎区桜本2丁目38-5",
+      "min": 19566,
+      "max": 19566,
+      "status": "要問い合わせ",
+      "type": "平置き",
+      "vehicle": "大型車・SUV",
+      "fees": "要確認",
+      "source": "Park Direct",
+      "url": "https://www.park-direct.jp/parkinglot/PK000161607",
+      "sourceUpdated": null,
+      "basis": "税込・管理料込み",
+      "note": "旧キャッシュの掲載情報。最新空きは要確認",
+      "checked": "2026-12-19",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "min": 19566,
+          "max": 19566,
+          "status": "要問い合わせ",
+          "note": "旧掲載情報。現時点の空き・価格は管理会社へ要確認。"
+        }
+      ]
+    },
+    {
+      "id": "pd-PK000084666",
+      "name": "浜町（327）駐車場",
+      "town": "浜町2丁目",
+      "address": "川崎市川崎区浜町2丁目24-1",
+      "min": 19566,
+      "max": 19566,
+      "status": "要問い合わせ",
+      "type": "平置き",
+      "vehicle": "ワンボックス",
+      "fees": "要確認",
+      "source": "Park Direct",
+      "url": "https://www.park-direct.jp/parkinglot/PK000084666",
+      "sourceUpdated": null,
+      "basis": "税込・管理料込み",
+      "note": "旧キャッシュの掲載情報。最新空きは要確認",
+      "checked": "2026-12-19",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "min": 19566,
+          "max": 19566,
+          "status": "要問い合わせ",
+          "note": "旧掲載情報。現時点の空き・価格は管理会社へ要確認。"
+        }
+      ]
+    }
+  ]
+}
