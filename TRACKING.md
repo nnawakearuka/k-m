@@ -25,3 +25,5 @@
 - parking.json は {updated:日本時間の日付,scope:"川崎市川崎区",lots:[...] }。各掲載候補は id,name,town,address,min,max（掲載月額円、最終確認値）,status,type,vehicle,fees,source,url,sourceUpdated（不明ならnull）,basis,note,checked（調査日）,history（date,min,max,status,note）を保持。空き状況は「空きあり（掲載）」「空き待ち」「要問い合わせ」「掲載未確認」「掲載終了」。明示的根拠なく空きあり・掲載終了にしない。古い情報は備考に明記。現時点で再確認できない日は history の min/max を null とし、最終確認価格は維持する。過去履歴・ID・URLは消さず、同日再調査だけ当日観測を置換。条件外や掲載終了も保存し、新規掲載は重複確認する。
 - 同じ住所・名称・区画の重複を統合。町名しか公開されない場合は掲載ID単位で識別し、別駐車場の実数とは断定しない。測定できない距離・徒歩分数は推定しない。所在地と住所精度を維持。新着、価格変動、空き変動、確認不能、調査した町名と未調査範囲を日次報告に含める。
 - 公開前にJSON構造・ID一意性・価格数値またはnull・日付重複・HTTPS URLを検証。GitHub Pagesの parking.html の表示を確認。取得不能なサイトは無理に再取得しない。
+
+- 駐車場地図：各 parking.json の lot に任意の location {lat:数値,lng:数値,accuracy:"site"|"block"|"district",address:文字列,source:HTTPSの確認元URL} を保持。site は掲載名称または同一所在地の駐車場位置を照合できた場合のみ、block は街区代表点、district は町丁目代表点。緯度経度は実際に確認できた出典から記録し、住所が町名までで丁目が不明なら推測で点を置かない。新着・住所変更・概略位置の改善時に位置情報を調査し、既存の位置情報は根拠なく削除しない。地図は直線距離を表示し、いずれかが概略位置なら概算と明示する。徒歩距離・空き状況は推測しない。
