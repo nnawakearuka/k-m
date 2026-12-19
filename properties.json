@@ -1679,6 +1679,57 @@
           "note": "ニフティ不動産で2階・83.77㎡・3,450万円の掲載を確認"
         }
       ]
+    },
+    {
+      "id": "clio-kawasaki-kokandori-6-5517",
+      "name": "クリオ川崎鋼管通",
+      "district": "鋼管通3丁目",
+      "price": 3650,
+      "layout": "3DK",
+      "area": 55.17,
+      "built": "2008-03",
+      "floor": 6,
+      "floors": 9,
+      "station": "浜川崎",
+      "walk": 7,
+      "management": 16470,
+      "repair": 11860,
+      "status": "居住中",
+      "parking": "空きあり・無償（掲載上、要確認）",
+      "sourceUpdated": "2026-12-18",
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "スマイティ",
+          "url": "https://sumaity.com/mansion/used/kanagawa_prop/prop_21521325/"
+        },
+        {
+          "name": "SUUMO",
+          "url": "https://suumo.jp/ms/chuko/kanagawa/sc_kawasakishikawasaki/nc_22316190/"
+        },
+        {
+          "name": "恵比寿不動産",
+          "url": "https://ebisu-sales.com/mansion/%E5%A3%B2%E8%B2%B7/17539/31040/"
+        }
+      ],
+      "note": "同一階・面積・価格の掲載に3DKと3LDKの表記差あり。スマイティ・SUUMOの3DKを採用。駐車場は掲載元により表記差あり。",
+      "tracking": "掲載情報あり",
+      "history": [
+        {
+          "date": "2026-12-19",
+          "price": 3650,
+          "state": "掲載情報あり",
+          "status": "居住中",
+          "note": "スマイティで6階・55.17㎡・3,650万円・居住中・所有権を確認（更新日2026-12-18）。SUUMOでも一致。"
+        }
+      ],
+      "location": {
+        "lat": 35.513775,
+        "lng": 139.714828,
+        "accuracy": "building",
+        "address": "神奈川県川崎市川崎区鋼管通3丁目2-5",
+        "source": "https://sumnara.jp/mansion/143759"
+      }
     }
   ],
   "portals": [
