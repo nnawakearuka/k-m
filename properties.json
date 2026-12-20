@@ -1068,6 +1068,15 @@
         "accuracy": "building",
         "address": "神奈川県川崎市川崎区小田7丁目1-1",
         "source": "https://sumnara.jp/mansion/144015"
+      },
+      "renovation": {
+        "status": "実施済み",
+        "date": "2026-10",
+        "summary": "2026年10月30日完了。キッチン、ユニットバス、洗面化粧台、トイレを交換。建具と洗濯機用防水パンも交換。",
+        "source": {
+          "name": "大京穴吹不動産",
+          "url": "https://www.daikyo-anabuki.co.jp/buy/detail/MHF93833/"
+        }
       }
     },
     {
