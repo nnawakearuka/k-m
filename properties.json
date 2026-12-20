@@ -357,6 +357,15 @@
         "accuracy": "district",
         "address": "神奈川県川崎市川崎区藤崎4丁目16-10",
         "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/14131005004.html"
+      },
+      "renovation": {
+        "status": "予定",
+        "date": "2026-12",
+        "summary": "掲載上は2026年12月完了予定。キッチン・浴室・トイレの交換、全室の壁・床の工事、エアコン1台の設置。完了は未確認。",
+        "source": {
+          "name": "goo住宅・不動産",
+          "url": "https://house.goo.ne.jp/buy/um/detail/1/14131/030Z21747783/085630000/x1030Z21747783_pr.html"
+        }
       }
     },
     {
@@ -429,6 +438,15 @@
         "accuracy": "district",
         "address": "神奈川県川崎市川崎区観音1丁目10-22",
         "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/14131006001.html"
+      },
+      "renovation": {
+        "status": "時期要確認",
+        "date": null,
+        "summary": "キッチン・浴室・洗面台・トイレ・給湯器・建具の交換、配管更新、床とクロスの工事。売主の掲載では2026年11月20日を完了年月とする一方、現況欄には工事中とある。",
+        "source": {
+          "name": "アクロス・シティ",
+          "url": "https://www.akros-city.co.jp/02901m.html"
+        }
       }
     },
     {
@@ -497,10 +515,10 @@
       "renovation": {
         "status": "実施済み",
         "date": "2026-08",
-        "summary": "浴室・トイレ・LDKエアコンなどを交換。床と壁・天井クロスを張り替え。",
+        "summary": "キッチン・浴室・トイレ・洗面台を交換し、壁・床などを施工。東急リバブルの掲載には全室の床と壁・天井クロスの張り替え、網戸とLDKエアコンの交換も記載。",
         "source": {
-          "name": "東急リバブル",
-          "url": "https://www.livable.co.jp/mansion/C1426Y426/"
+          "name": "SUUMO",
+          "url": "https://suumo.jp/ms/chuko/kanagawa/sc_kawasakishikawasaki/nc_22344817/"
         }
       }
     },
@@ -1205,6 +1223,15 @@
         "accuracy": "building",
         "address": "神奈川県川崎市川崎区鋼管通4丁目8-21",
         "source": "https://sumnara.jp/mansion/143858"
+      },
+      "renovation": {
+        "status": "実施済み",
+        "date": "2026-07",
+        "summary": "キッチン・浴室・洗面台・トイレ・給湯器・洗濯機パンを交換。床とクロスを張り替え、全室の建具を交換。",
+        "source": {
+          "name": "ノムコム",
+          "url": "https://www.nomu.com/mansion/id/RC470903/?argument=AgKVwnnw&dmai=nomucom_banner&media=1072&menu=1"
+        }
       }
     },
     {
@@ -1346,6 +1373,15 @@
         "accuracy": "building",
         "address": "神奈川県川崎市川崎区小田6丁目16-7",
         "source": "https://sumnara.jp/mansion/143827"
+      },
+      "renovation": {
+        "status": "実施済み",
+        "date": "2026-03",
+        "summary": "キッチン・浴室・洗面台・トイレ・建具を交換。床と全室の壁・天井クロスを張り替え。配管交換の記載もあり。",
+        "source": {
+          "name": "ノムコム",
+          "url": "https://www.nomu.com/mansion/id/RC470885/?argument=AgKVwnnw&dmai=nomucom_banner&media=1072&menu=1"
+        }
       }
     },
     {
@@ -1538,6 +1574,15 @@
         "accuracy": "district",
         "address": "神奈川県川崎市川崎区殿町1丁目20-17",
         "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/14131018001.html"
+      },
+      "renovation": {
+        "status": "実施済み",
+        "date": "2026-11",
+        "summary": "浴室・キッチン・トイレ・洗面台・建具などを交換。床とクロスの張り替え、収納や照明の工事も実施。",
+        "source": {
+          "name": "Yahoo!不動産",
+          "url": "https://realestate.yahoo.co.jp/used/mansion/detail_ag/7HuMh9YUnqsVFeJkJoI9z7/"
+        }
       }
     },
     {
@@ -1878,6 +1923,15 @@
         "accuracy": "building",
         "address": "神奈川県川崎市川崎区渡田4丁目5-4",
         "source": "https://sumnara.jp/mansion/02455"
+      },
+      "renovation": {
+        "status": "実施済み",
+        "date": "2026-07",
+        "summary": "室内をリノベーション。工事箇所としてキッチン・浴室・洗面・トイレ・クロス・床を掲載。",
+        "source": {
+          "name": "Yahoo!不動産（掲載記録）",
+          "url": "https://realestate.yahoo.co.jp/used/mansion/detail_ag/4uOavsV2Z5mPAE6VxjDUPB/"
+        }
       }
     },
     {
@@ -1932,7 +1986,16 @@
           "status": null,
           "note": "ニフティ不動産の当日または前日取得の詳細ページで3,450万円（現況未確認）を確認"
         }
-      ]
+      ],
+      "renovation": {
+        "status": "実施済み",
+        "date": "2021-12",
+        "summary": "部分リフォーム。トイレを交換し、キッチンはレンジフード・コンロ・水栓、浴室はシャワーなどを交換。クロス・床・畳・照明も施工。",
+        "source": {
+          "name": "ペットホームウェブ（at home提供）",
+          "url": "https://www.pethomeweb.com/mansion/b-6992397698/"
+        }
+      }
     },
     {
       "id": "clio-kawasaki-kokandori-6-5517",
@@ -2057,10 +2120,10 @@
       "renovation": {
         "status": "時期要確認",
         "date": null,
-        "summary": "キッチン・浴室・トイレ・建具の交換と床・クロスの施工。掲載上は施工欄が2027年1月、リノベーション欄が「済」のため、現在の完了状況は要確認。",
+        "summary": "キッチン・浴室・洗面台・トイレ・建具・給湯器の交換と床・クロスの施工を掲載。at home提供の掲載は2027年1月完了予定。ニフティでは施工欄が同月、リノベーション欄が「済」で、完了状況は要確認。",
         "source": {
-          "name": "ニフティ不動産",
-          "url": "https://myhome.nifty.com/chuko-mansion/kanagawa/kawasakishikawasakiku_ct/detail_ca03049dc3ae312baae1389648a1d820/"
+          "name": "ペットホームウェブ（at home提供）",
+          "url": "https://www.pethomeweb.com/mansion/b-6992834124/?from=list"
         }
       }
     },
