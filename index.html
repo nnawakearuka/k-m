@@ -88,7 +88,7 @@ dialog{color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:
 <div class="field"><label for="maxPrice">価格上限（万円）</label><input type="number" id="maxPrice" value="4500" min="0" step="100"></div>
 <div class="field"><label for="maxAge">築年数上限</label><select id="maxAge"><option value="10">10年</option><option value="20">20年</option><option value="25">25年</option><option value="30">30年</option><option value="35" selected>35年</option></select></div>
 <div class="field"><label for="minArea">専有面積</label><select id="minArea"><option value="0">指定なし</option><option value="50">50㎡以上</option><option value="60">60㎡以上</option><option value="65">65㎡以上</option><option value="70">70㎡以上</option></select></div>
-<div class="field"><label for="sort">並び替え</label><div class="order-field"><select id="sort"><option value="price">価格</option><option value="unit">㎡単価</option><option value="name">マンション・周辺</option><option value="area">専有面積</option><option value="age">築年数</option><option value="walk">駅徒歩</option><option value="fees">管理・修繕費</option><option value="parking">駐車場</option><option value="status">現況・更新日</option><option value="source">掲載元</option><option value="note">備考</option><option value="history">初回掲載日</option></select><select id="direction" aria-label="並び順"><option value="asc">昇順</option><option value="desc">降順</option></select></div></div>
+<div class="field"><label for="sort">並び替え</label><div class="order-field"><select id="sort"><option value="price">価格</option><option value="unit">㎡単価</option><option value="name">マンション・周辺</option><option value="area">専有面積</option><option value="age">築年数</option><option value="walk">駅徒歩</option><option value="fees">管理・修繕費</option><option value="parking">駐車場</option><option value="status">現況・更新日</option><option value="source">掲載元</option><option value="note">備考</option><option value="history">初回掲載日</option><option value="renovation">リフォーム時期（実施済み）</option></select><select id="direction" aria-label="並び順"><option value="asc">昇順</option><option value="desc">降順</option></select></div></div>
 </div>
 <div class="toggle-row"><label><input type="checkbox" id="vacant">空室のみ</label><label><input type="checkbox" id="favorites">お気に入りのみ</label><label><input type="checkbox" id="uncertain">現況未確認の参考候補を含む</label><label><input type="checkbox" id="archived">掲載終了・未確認・条件外も表示（価格・築年数条件外を含む）</label><button class="btn reset" id="reset" type="button">条件をリセット</button></div>
 <div class="results"><div><strong id="result-count" aria-live="polite">読み込み中</strong><small>全件表示・下限価格なし</small></div><div class="view-actions"><div class="view-switch" role="group" aria-label="表示モード"><button type="button" data-view="list" aria-pressed="true">一覧</button><button type="button" data-view="map" aria-pressed="false">地図</button><button type="button" data-view="split" aria-pressed="false">一覧＋地図</button></div><button class="btn primary" type="button" id="export">CSV出力</button></div></div>
@@ -115,6 +115,12 @@ const archived=p=>["掲載終了","掲載未確認","条件外"].includes(p.trac
 const history=p=>Array.isArray(p.history)?[...p.history].sort((a,b)=>a.date.localeCompare(b.date)):[];
 const confirmed=p=>history(p).filter(r=>Number.isFinite(r.price));
 const diff=p=>{const rows=confirmed(p);return rows.length>1?rows.at(-1).price-rows[0].price:null};
+function renovationMonth(property){
+ const renovation=property.renovation;
+ if(renovation?.status!=="実施済み")return null;
+ const month=renovation.date;
+ return typeof month==="string"&&/^\d{4}-(0[1-9]|1[0-2])$/.test(month)?month:null;
+}
 const normalize=s=>String(s).normalize("NFKC").toLowerCase().replace(/\s/g,"");
 function link(s){const u=new URL(s.url);if(u.protocol!=="https:")return "";return '<a class="source" href="'+h(u.href)+'" target="_blank" rel="noopener noreferrer">'+h(s.name)+'</a>'}
 function propertyRow(p){
@@ -168,7 +174,7 @@ $("body").addEventListener("click",e=>{
 function render(){
  const q=normalize($("keyword").value), max=$("maxPrice").value===""?Infinity:Number($("maxPrice").value), years=Number($("maxAge").value), min=Number($("minArea").value);
  shown=all.filter(p=>normalize([p.name,p.district,p.station,p.layout,p.renovation?.summary,p.renovation?.status].join(" ")).includes(q)&&(archived(p)||(p.price<=max&&age(p)<=years*12&&p.area>=min))&&(!$("vacant").checked||(!archived(p)&&p.status==="空室"))&&(!$("favorites").checked||favorites.has(p.id))&&($("uncertain").checked||p.status!=="要確認"||archived(p))&&($("archived").checked||!archived(p)));
- const sorts={price:p=>p.price,unit:p=>p.price/p.area,name:p=>p.name,age:p=>age(p),area:p=>p.area,fees,walk:p=>p.walk,parking:p=>p.parking,status:p=>archived(p)?p.tracking:p.status,source:p=>p.sources[0]?.name,note:p=>p.note,history:p=>history(p)[0]?.date};
+ const sorts={price:p=>p.price,unit:p=>p.price/p.area,name:p=>p.name,age:p=>age(p),area:p=>p.area,fees,walk:p=>p.walk,parking:p=>p.parking,status:p=>archived(p)?p.tracking:p.status,source:p=>p.sources[0]?.name,note:p=>p.note,history:p=>history(p)[0]?.date,renovation:renovationMonth};
  const key=$("sort").value,dir=$("direction").value==="desc"?-1:1,val=sorts[key];
  function cmp(a,b){const x=val(a),y=val(b),missing=v=>v==null||v===""||v==="要確認"||(typeof v==="number"&&!Number.isFinite(v));if(missing(x)||missing(y))return missing(x)===missing(y)?0:missing(x)?1:-1;return dir*(typeof x==="number"&&typeof y==="number"?x-y:String(x).localeCompare(String(y),"ja",{numeric:true}))}
  shown.sort((a,b)=>cmp(a,b)||a.price-b.price||a.id.localeCompare(b.id));
@@ -199,7 +205,11 @@ $("body").addEventListener("click",e=>{const b=e.target.closest("button[data-his
 document.querySelectorAll("th[data-sort] button").forEach(b=>b.addEventListener("click",()=>{const key=b.dataset.key;if($("sort").value===key){$("direction").value=$("direction").value==="asc"?"desc":"asc"}else{$("sort").value=key;$("direction").value="asc"}render()}));
 function saveFavorites(){try{localStorage.setItem("km-favorites",JSON.stringify([...favorites]))}catch{}}
 $("body").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;const id=b.dataset.id;favorites.has(id)?favorites.delete(id):favorites.add(id);saveFavorites();render()});
-["keyword","maxPrice","maxAge","minArea","sort","direction","vacant","favorites","uncertain","archived"].forEach(id=>$(id).addEventListener("input",render));
+["keyword","maxPrice","maxAge","minArea","direction","vacant","favorites","uncertain","archived"].forEach(id=>$(id).addEventListener("input",render));
+$("sort").addEventListener("input",()=>{
+ if($("sort").value==="renovation")$("direction").value="desc";
+ render();
+});
 $("reset").addEventListener("click",()=>{const vals={keyword:"",maxPrice:"4500",maxAge:"35",minArea:"0",sort:"price",direction:"asc"};Object.entries(vals).forEach(([k,v])=>$(k).value=v);["vacant","favorites","uncertain","archived"].forEach(k=>$(k).checked=false);render()});
 $("export").addEventListener("click",()=>{const csv=[["マンション","町名","価格（万円）","間取り","面積㎡","築年月","階","駅","徒歩分","管理費","修繕積立金","駐車場","現況","土地権利","掲載元更新日","掲載元URL","追跡状態","初回記録日","初回比（万円）","リフォーム状況","リフォーム時期","リフォーム内容","リフォーム掲載元URL"],...shown.map(p=>[p.name,p.district,p.price,p.layout,p.area,p.built,p.floor,p.station,p.walk,p.management,p.repair,p.parking,p.status,p.right,p.sourceUpdated,p.sources.map(s=>s.url).join(" "),p.tracking,history(p)[0]?.date,diff(p),p.renovation?.status,p.renovation?.date,p.renovation?.summary,p.renovation?.source.url])].map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"}));a.download="k-m.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)});
 
