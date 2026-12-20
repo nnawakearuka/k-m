@@ -212,6 +212,15 @@
         "accuracy": "building",
         "address": "神奈川県川崎市川崎区浅田2丁目3-12",
         "source": "https://sumnara.jp/mansion/143867"
+      },
+      "renovation": {
+        "status": "実施済み",
+        "date": null,
+        "summary": "キッチン・浴室・トイレ・洗面所・給湯器を交換。クロス・床も施工。施工月は同じ掲載内で2022年11月と12月の両方の記載あり。",
+        "source": {
+          "name": "住友不動産ステップ",
+          "url": "https://www.stepon.co.jp/mansion/detail_160L3077/"
+        }
       }
     },
     {
@@ -484,6 +493,15 @@
         "accuracy": "district",
         "address": "神奈川県川崎市川崎区四谷上町12-26",
         "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/141310080.html"
+      },
+      "renovation": {
+        "status": "実施済み",
+        "date": "2026-08",
+        "summary": "浴室・トイレ・LDKエアコンなどを交換。床と壁・天井クロスを張り替え。",
+        "source": {
+          "name": "東急リバブル",
+          "url": "https://www.livable.co.jp/mansion/C1426Y426/"
+        }
       }
     },
     {
@@ -620,6 +638,15 @@
         "accuracy": "district",
         "address": "神奈川県川崎市川崎区大島上町",
         "source": "https://qchizu.jp/data/addresses/pages/%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C/%E5%B7%9D%E5%B4%8E%E5%B8%82%E5%B7%9D%E5%B4%8E%E5%8C%BA/%E5%A4%A7%E5%B3%B6%E4%B8%8A%E7%94%BA/"
+      },
+      "renovation": {
+        "status": "実施済み",
+        "date": "2024-06",
+        "summary": "キッチン・浴室・洗面台・トイレと建具を交換。内装を張り替え、和室を洋室に変更。",
+        "source": {
+          "name": "住友不動産ステップ",
+          "url": "https://www.stepon.co.jp/mansion/detail_160L3049/"
+        }
       }
     },
     {
@@ -688,6 +715,15 @@
         "accuracy": "building",
         "address": "神奈川県川崎市川崎区鋼管通4丁目8-21",
         "source": "https://sumnara.jp/mansion/143858"
+      },
+      "renovation": {
+        "status": "実施済み",
+        "date": "2026-12",
+        "summary": "トイレ・洗面所の工事と全室クロスの張り替え。",
+        "source": {
+          "name": "HOME'S",
+          "url": "https://www.homes.co.jp/mansion/b-1019810024969/"
+        }
       }
     },
     {
@@ -1228,6 +1264,15 @@
         "accuracy": "building",
         "address": "神奈川県川崎市川崎区小田5丁目16-1",
         "source": "https://sumnara.jp/mansion/144179"
+      },
+      "renovation": {
+        "status": "実施済み",
+        "date": "2026-08",
+        "summary": "キッチン・浴室・トイレ・洗面台・給湯器などを交換。全室の床・クロスを張り替え。",
+        "source": {
+          "name": "ノムコム",
+          "url": "https://www.nomu.com/mansion/id/RB670989/"
+        }
       }
     },
     {
@@ -1936,6 +1981,15 @@
         "accuracy": "building",
         "address": "神奈川県川崎市川崎区鋼管通3丁目2-5",
         "source": "https://sumnara.jp/mansion/143759"
+      },
+      "renovation": {
+        "status": "実施済み",
+        "date": "2022-11",
+        "summary": "キッチン・浴室・トイレ・洗面所と、床・壁・天井・建具などの内装を施工。",
+        "source": {
+          "name": "スマイティ",
+          "url": "https://sumaity.com/mansion/used/kanagawa_prop/prop_21521325/"
+        }
       }
     },
     {
@@ -1990,6 +2044,15 @@
         "accuracy": "building",
         "address": "神奈川県川崎市川崎区鋼管通3丁目2-5",
         "source": "https://sumnara.jp/mansion/143759"
+      },
+      "renovation": {
+        "status": "時期要確認",
+        "date": null,
+        "summary": "キッチン・浴室・トイレ・建具の交換と床・クロスの施工。掲載上は施工欄が2027年1月、リノベーション欄が「済」のため、現在の完了状況は要確認。",
+        "source": {
+          "name": "ニフティ不動産",
+          "url": "https://myhome.nifty.com/chuko-mansion/kanagawa/kawasakishikawasakiku_ct/detail_ca03049dc3ae312baae1389648a1d820/"
+        }
       }
     },
     {
