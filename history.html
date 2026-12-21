@@ -34,7 +34,18 @@ function renderPicker(){const q=$("query").value.normalize("NFKC").toLowerCase()
 function model(){const items=current(),all=items.flatMap(rows),latest=Math.max(...all.map(r=>dateMs(r.date))),earliest=Math.min(...all.map(r=>dateMs(r.date)));const period=$("period").value,from=period==="all"?earliest:Math.max(earliest,latest-(Number(period)-1)*day);return {items,from,to:latest,series:items.map((p,i)=>({p,color:colors[i],rows:rows(p).filter(r=>dateMs(r.date)>=from)}))}}
 function renderChart(){if(!ready)return;const {items,from,to,series}=model(),unit=kind==="parking"?"円":"万円";
  $("chart-title").textContent=kind==="parking"?"掲載月額賃料（円）":"売出価格（万円）";
- $("legend").innerHTML=series.map(({p,color})=>{const a=actual(p),c=change(p);return '<div class="legend-card"><b><i class="dot" style="background:'+color+'"></i>'+esc(label(p))+'</b><strong>'+ (a.length?priceText(a.at(-1)):"—")+'</strong><small>初回比 '+signed(c)+(a.length?' ・ '+esc(a.at(-1).date):"")+'</small></div>'}).join("");
+ $("legend").innerHTML=series.map(({p,color,rows:periodRows})=>{
+   const a=actual(p),c=change(p),last=a.at(-1);
+   const allRows=rows(p),today=allRows.at(-1),yesterday=allRows.at(-2);
+   const daily=today&&yesterday&&dateMs(today.date)-dateMs(yesterday.date)===day&&Number.isFinite(today.price)&&Number.isFinite(yesterday.price)?today.price-yesterday.price:null;
+   const prices=periodRows.map(r=>r.price).filter(Number.isFinite);
+   const max=prices.length?Math.max(...prices):null,min=prices.length?Math.min(...prices):null;
+   const amount=n=>n==null?"—":fmt(n)+"万円";
+   const range=kind==="property"
+     ? '<small>前日比 '+signed(daily)+'</small><small>期間内の最高 '+amount(max)+' ・ 最低 '+amount(min)+'</small><small>最高−最低 '+amount(max==null?null:max-min)+'</small>'
+     : '';
+   return '<div class="legend-card"><b><i class="dot" style="background:'+color+'"></i>'+esc(label(p))+'</b><strong>'+(last?priceText(last):"—")+'</strong><small>初回比 '+signed(c)+(last?' ・ '+esc(last.date):"")+'</small>'+range+'</div>';
+ }).join("");
  const canvas=$("chart"),r=canvas.getBoundingClientRect(),w=Math.max(340,Math.round(r.width)),H=Math.max(240,Math.round(r.height)),dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=w*dpr;canvas.height=H*dpr;const ctx=canvas.getContext("2d");ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,H);ctx.font="12px system-ui";ctx.fillStyle="#65746f";
  const values=series.flatMap(s=>s.rows.flatMap(r=>[low(r),high(r)].filter(Number.isFinite)));
  if(!items.length||!values.length||!Number.isFinite(from)){ctx.textAlign="center";ctx.fillText(items.length?"期間内に確認済み価格がありません":"左の一覧から比較対象を選択してください",w/2,H/2);$("note").textContent="";$("detail").innerHTML="";return}

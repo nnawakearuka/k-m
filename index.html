@@ -102,7 +102,7 @@ dialog{color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:
 <footer class="foot"><p>日次調査の記録。価格は売出価格で、成約価格ではありません。管理費・修繕積立金の合計には駐車場やその他費用は含まれません。</p><p>お気に入りは使用中のブラウザ内に保存されます。</p></footer>
 </main>
 <dialog id="property-dialog" aria-labelledby="property-title"><div class="dialog-head"><div><h2 id="property-title"></h2><p id="property-subtitle"></p></div><form method="dialog"><button class="btn">閉じる</button></form></div><div class="dialog-body"><dl class="property-details" id="property-details"></dl></div></dialog>
-<dialog id="history-dialog" aria-labelledby="history-title"><div class="dialog-head"><div><h2 id="history-title"></h2><p id="history-subtitle"></p></div><button type="button" class="btn" id="close-history">閉じる</button></div><div class="dialog-body"><div class="history-summary" id="history-summary"></div><canvas id="history-chart" class="history-chart" width="620" height="180" aria-label="確認した売出価格の日次推移" role="img"></canvas><p><a class="btn" id="history-comparison" href="./history.html">価格推移グラフで比較</a></p><div id="history-body"></div><p class="history-note">掲載情報を確認できなかった日は価格を空欄にします。掲載終了は成約を意味しません。過去分は調査開始日から蓄積します。</p></div></dialog>
+<dialog id="history-dialog" aria-labelledby="history-title"><div class="dialog-head"><div><h2 id="history-title"></h2><p id="history-subtitle"></p></div><button type="button" class="btn" id="close-history">閉じる</button></div><div class="dialog-body"><div class="history-summary" id="history-summary"></div><canvas id="history-chart" class="history-chart" width="620" height="180" aria-label="確認した売出価格の日次推移" role="img"></canvas><p><a class="btn" id="history-comparison" href="./history.html">価格推移グラフで比較</a></p><div id="history-body"></div><p class="history-note">掲載情報を確認できなかった日は価格を空欄にします。掲載終了は成約を意味しません。最高額と最低額は調査開始日からの確認済み価格で集計します。</p></div></dialog>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 "use strict";
@@ -195,7 +195,11 @@ function showHistory(p){
  const rows=history(p),prices=confirmed(p),first=prices[0],last=prices.at(-1),change=diff(p);
  $("history-title").textContent=p.name;$("history-comparison").href="./history.html?kind=property&id="+encodeURIComponent(p.id);
  $("history-subtitle").textContent=p.district+" ・ "+p.floor+"階 ・ "+p.area+"㎡";
- $("history-summary").innerHTML=[["初回価格",first?fmt(first.price)+"万円":"—"],["最終確認価格",last?fmt(last.price)+"万円":"—"],["初回比",change==null?"—":(change>0?"+":"")+fmt(change)+"万円"]].map(([a,b])=>'<div><small>'+h(a)+'</small><strong>'+h(b)+'</strong></div>').join("");
+ const amounts=prices.map(r=>r.price),max=amounts.length?Math.max(...amounts):null,min=amounts.length?Math.min(...amounts):null;
+ const today=rows.at(-1),yesterday=rows.at(-2);
+ const daily=today&&yesterday&&Date.parse(today.date)-Date.parse(yesterday.date)===86400000&&Number.isFinite(today.price)&&Number.isFinite(yesterday.price)?today.price-yesterday.price:null;
+ const amount=n=>n==null?"—":fmt(n)+"万円",delta=n=>n==null?"—":(n>0?"+":"")+amount(n);
+ $("history-summary").innerHTML=[["初回価格",amount(first?.price)],["最終確認価格",amount(last?.price)],["初回比",delta(change)],["前日比",delta(daily)],["最高額",amount(max)],["最低額",amount(min)],["最高−最低",amount(max==null?null:max-min)]].map(([a,b])=>'<div><small>'+h(a)+'</small><strong>'+h(b)+'</strong></div>').join("");
  $("history-body").innerHTML='<table class="history-table"><thead><tr><th>調査日</th><th>価格（万円）</th><th>確認結果</th><th>備考</th></tr></thead><tbody>'+[...rows].reverse().map(r=>'<tr><td>'+h(r.date)+'</td><td>'+(Number.isFinite(r.price)?fmt(r.price):'—')+'</td><td>'+h(r.state)+(r.status?' / '+h(r.status):'')+'</td><td>'+h(r.note||'—')+'</td></tr>').join("")+'</tbody></table>';
  const c=$("history-chart");c.style.display=prices.length>1?"block":"none";
  if(prices.length>1){const ctx=c.getContext("2d"), w=c.width,H=c.height,L=67,R=24,T=20,B=35;
