@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "scope": "川崎市川崎区",
   "properties": [
     {
       "id": "reverence-4-63",
       "name": "リベレンス川崎南",
       "district": "浅田4丁目",
-      "price": 2680,
+      "price": 2800,
       "layout": "3LDK",
       "area": 63,
       "built": "2006-05",
@@ -18,7 +18,7 @@
       "repair": 14150,
       "status": "空室",
       "parking": "空きあり・15,000円/月",
-      "sourceUpdated": "2026-12-17",
+      "sourceUpdated": null,
       "right": "所有権",
       "sources": [
         {
@@ -32,9 +32,13 @@
         {
           "name": "HOME'S",
           "url": "https://www.homes.co.jp/mansion/b-1388970019779/"
+        },
+        {
+          "name": "スマイティ",
+          "url": "https://sumaity.com/mansion/used/kanagawa_prop/prop_21787369/"
         }
       ],
-      "note": "同一条件で価格差のある掲載あり。売主掲載を採用。",
+      "note": "掲載元間の価格差あり。12月21日は同条件のスマイティとYahoo!不動産の2,800万円を確認。",
       "tracking": "掲載情報あり",
       "history": [
         {
@@ -64,6 +68,13 @@
           "state": "掲載情報あり",
           "status": "空室",
           "note": "元URLは掲載停止と表示、別掲載4階・63㎡・2,680万円・空家を確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 2800,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "スマイティとYahoo!不動産で4階・63㎡を再確認。前回2,680万円とは掲載元が異なり、同じ掲載での値上げかは不明。"
         }
       ],
       "location": {
@@ -132,6 +143,13 @@
           "state": "掲載情報あり",
           "status": "空室",
           "note": "相鉄不動産販売の当日または前日取得の詳細ページで2,850万円・空室を確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 2850,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "相鉄不動産販売の詳細で確認。"
         }
       ],
       "location": {
@@ -204,6 +222,13 @@
           "state": "掲載情報あり",
           "status": "居住中",
           "note": "住友不動産ステップの当日または前日取得の詳細ページで2,880万円・居住中を確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 2880,
+          "state": "掲載情報あり",
+          "status": "居住中",
+          "note": "住友不動産ステップの詳細で確認。"
         }
       ],
       "location": {
@@ -281,6 +306,13 @@
           "state": "掲載情報あり",
           "status": "居住中",
           "note": "住友不動産ステップの当日または前日取得の詳細ページで3,480万円・居住中を確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 3480,
+          "state": "掲載情報あり",
+          "status": "居住中",
+          "note": "住友不動産ステップの詳細で確認。"
         }
       ],
       "location": {
@@ -349,6 +381,13 @@
           "state": "掲載未確認",
           "status": null,
           "note": "goo等取得不能、別経路も古い情報のみ"
+        },
+        {
+          "date": "2026-12-21",
+          "price": null,
+          "state": "掲載未確認",
+          "status": null,
+          "note": "掲載元の再取得不可または古い情報のみ。"
         }
       ],
       "location": {
@@ -430,6 +469,13 @@
           "state": "掲載未確認",
           "status": null,
           "note": "東急リバブル元URLは建物情報に遷移、別掲載の現在状況未確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": null,
+          "state": "掲載未確認",
+          "status": null,
+          "note": "同一住戸の旧掲載と建物情報のみ。"
         }
       ],
       "location": {
@@ -503,6 +549,13 @@
           "state": "掲載情報あり",
           "status": "空室",
           "note": "東急リバブルの当日または前日取得の詳細ページで3,980万円・空室を確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 3980,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "東急リバブルの詳細で確認。"
         }
       ],
       "location": {
@@ -580,6 +633,13 @@
           "state": "掲載情報あり",
           "status": "居住中",
           "note": "東急リバブルの当日または前日取得の詳細ページで3,980万円・居住中を確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 3980,
+          "state": "掲載情報あり",
+          "status": "居住中",
+          "note": "東急リバブルの詳細で確認。"
         }
       ],
       "location": {
@@ -648,6 +708,13 @@
           "state": "掲載情報あり",
           "status": "空室",
           "note": "住友不動産ステップの当日または前日取得の詳細ページで3,998万円・空室を確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 3998,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "住友不動産ステップの詳細で確認。"
         }
       ],
       "location": {
@@ -683,7 +750,7 @@
       "repair": 20590,
       "status": "空室",
       "parking": "専用使用権・無償（条件要確認）",
-      "sourceUpdated": null,
+      "sourceUpdated": "2026-12-20",
       "right": "所有権",
       "sources": [
         {
@@ -725,6 +792,13 @@
           "state": "掲載情報あり",
           "status": "空室",
           "note": "HOME'Sの当日または前日取得の詳細ページで3,999万円・空室を確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 3999,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "HOME'Sの詳細で確認。"
         }
       ],
       "location": {
@@ -806,6 +880,13 @@
           "state": "現況要確認",
           "status": null,
           "note": "従来のURLで3階・73.89㎡表記の4,280万円を確認。別媒体4,299万円・73.86㎡。現況未確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 4280,
+          "state": "現況要確認",
+          "status": null,
+          "note": "既存SUUMO詳細で価格を確認。現況は未確認。面積が元データとわずかに異なるため既存値を保持。"
         }
       ],
       "location": {
@@ -830,7 +911,7 @@
       "walk": 6,
       "management": 14580,
       "repair": null,
-      "status": "要確認",
+      "status": "空室",
       "parking": null,
       "sourceUpdated": null,
       "right": "所有権",
@@ -846,10 +927,14 @@
         {
           "name": "三井のリハウス",
           "url": "https://www.rehouse.co.jp/buy/mansion/bkdetail/FWFBRA05/"
+        },
+        {
+          "name": "HOME'S",
+          "url": "https://www.homes.co.jp/mansion/b-35012490000040/"
         }
       ],
       "note": "三井のリハウス等で4,280万円を確認。掲載元間で旧価格4,480万円の表示あり。",
-      "tracking": "掲載未確認",
+      "tracking": "掲載情報あり",
       "history": [
         {
           "date": "2026-12-17",
@@ -878,6 +963,13 @@
           "state": "掲載未確認",
           "status": null,
           "note": "元URL取得不能、別掲載は古い情報のみ"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 4280,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "2階・63.83㎡の掲載を再確認。"
         }
       ],
       "location": {
@@ -942,6 +1034,13 @@
           "state": "掲載情報あり",
           "status": "居住中",
           "note": "ノムコムの当日または前日取得の詳細ページで3,290万円・居住中を確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 3290,
+          "state": "掲載情報あり",
+          "status": "居住中",
+          "note": "ノムコムの詳細で確認。"
         }
       ],
       "location": {
@@ -966,9 +1065,9 @@
       "walk": 11,
       "management": 6870,
       "repair": 11770,
-      "status": "居住中",
+      "status": "要確認",
       "parking": "空きなし",
-      "sourceUpdated": "2026-12-17",
+      "sourceUpdated": "2026-12-20",
       "right": "所有権",
       "sources": [
         {
@@ -978,6 +1077,10 @@
         {
           "name": "SUUMO",
           "url": "https://suumo.jp/ms/chuko/kanagawa/sc_kawasakishikawasaki/nc_22133670/"
+        },
+        {
+          "name": "SUUMO",
+          "url": "https://suumo.jp/ms/chuko/kanagawa/sc_kawasakishikawasaki/nc_22062234/"
         }
       ],
       "note": "築年月に掲載元間の差（1998年8月・9月）あり。",
@@ -1010,6 +1113,13 @@
           "state": "掲載情報あり",
           "status": "居住中",
           "note": "別掲載4階・66.7㎡・3,290万円・居住中を確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 3290,
+          "state": "現況要確認",
+          "status": null,
+          "note": "SUUMOで4階・66.7㎡の価格と室内工事を確認。現況は未確認。"
         }
       ],
       "location": {
@@ -1018,6 +1128,15 @@
         "accuracy": "building",
         "address": "神奈川県川崎市川崎区小田7丁目1-1",
         "source": "https://sumnara.jp/mansion/144015"
+      },
+      "renovation": {
+        "status": "実施済み",
+        "date": "2020-01",
+        "summary": "キッチン・浴室・トイレの工事と、全室の壁・床の工事を掲載。",
+        "source": {
+          "name": "SUUMO",
+          "url": "https://suumo.jp/ms/chuko/kanagawa/sc_kawasakishikawasaki/nc_22062234/"
+        }
       }
     },
     {
@@ -1046,6 +1165,10 @@
         {
           "name": "ノムコム",
           "url": "https://www.nomu.com/mansion/id/RC470989/"
+        },
+        {
+          "name": "HOME'S",
+          "url": "https://www.homes.co.jp/mansion/b-1393110000703/"
         }
       ],
       "note": "別住戸。駅徒歩時間・築年月は掲載元により差あり。",
@@ -1078,6 +1201,13 @@
           "state": "掲載情報あり",
           "status": "空室",
           "note": "Yahoo!不動産の当日または前日取得の詳細ページで3,598万円・空室を確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 3598,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "Yahoo!不動産の当日取得時に表示された価格と、HOME'Sの空家表記を照合。別の仲介掲載は受付終了表示。"
         }
       ],
       "location": {
@@ -1111,7 +1241,7 @@
       "walk": 3,
       "management": 11900,
       "repair": 22220,
-      "status": "居住中",
+      "status": "要確認",
       "parking": "空きなし",
       "sourceUpdated": "2026-12-17",
       "right": "所有権",
@@ -1151,6 +1281,13 @@
           "state": "掲載情報あり",
           "status": "居住中",
           "note": "ナイスの当日または前日取得の詳細ページで4,480万円・居住中を確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 4480,
+          "state": "現況要確認",
+          "status": null,
+          "note": "ナイスで14階・78.77㎡の掲載価格を確認。現況は本日の詳細で未確認。"
         }
       ],
       "location": {
@@ -1215,6 +1352,13 @@
           "state": "掲載情報あり",
           "status": "空室",
           "note": "ノムコムの当日または前日取得の詳細ページで4,180万円・空室を確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 4180,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "ノムコムの詳細で確認。"
         }
       ],
       "location": {
@@ -1292,6 +1436,13 @@
           "state": "掲載情報あり",
           "status": "空室",
           "note": "ノムコムの当日または前日取得の詳細ページで4,280万円・空室を確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 4280,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "ノムコムの詳細で確認。"
         }
       ],
       "location": {
@@ -1365,6 +1516,13 @@
           "state": "掲載情報あり",
           "status": "空室",
           "note": "ノムコムの当日または前日取得の詳細ページで3,950万円・空室を確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 3950,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "ノムコムの詳細で確認。"
         }
       ],
       "location": {
@@ -1438,6 +1596,13 @@
           "state": "掲載情報あり",
           "status": "居住中",
           "note": "ノムコムの当日または前日取得の詳細ページで4,480万円・居住中を確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 4480,
+          "state": "掲載情報あり",
+          "status": "居住中",
+          "note": "ノムコムの詳細で確認。"
         }
       ],
       "location": {
@@ -1470,10 +1635,14 @@
         {
           "name": "HOME'S",
           "url": "https://www.homes.co.jp/mansion/b-1357690021657/"
+        },
+        {
+          "name": "恵比寿",
+          "url": "https://ebisu-sales.com/mansion/%E5%A3%B2%E8%B2%B7/17497/30844/"
         }
       ],
       "note": "",
-      "tracking": "掲載未確認",
+      "tracking": "掲載情報あり",
       "history": [
         {
           "date": "2026-12-17",
@@ -1502,6 +1671,13 @@
           "state": "掲載未確認",
           "status": null,
           "note": "元URL取得不能、別経路も古い情報のみ"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 3880,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "2階・65.68㎡の掲載を恵比寿の詳細で再確認。"
         }
       ],
       "location": {
@@ -1566,6 +1742,13 @@
           "state": "掲載未確認",
           "status": null,
           "note": "元URL取得不能、別HOME'S掲載停止を確認。他の掲載は古く、住戸全体の販売終了は未確定"
+        },
+        {
+          "date": "2026-12-21",
+          "price": null,
+          "state": "掲載未確認",
+          "status": null,
+          "note": "掲載元を再取得できず、同一住戸の現行掲載を確認できなかった。"
         }
       ],
       "location": {
@@ -1643,6 +1826,13 @@
           "state": "掲載情報あり",
           "status": "空室",
           "note": "ナイスの当日または前日取得の詳細ページで4,180万円・空室を確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 4180,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "ナイスの詳細で確認。"
         }
       ],
       "location": {
@@ -1711,6 +1901,13 @@
           "state": "掲載情報あり",
           "status": "居住中",
           "note": "3階・76.32㎡の直接掲載3,280万円、前回3,480万円（他媒体）。媒体差の可能性あり"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 3280,
+          "state": "掲載情報あり",
+          "status": "居住中",
+          "note": "東急リバブルの詳細で確認。"
         }
       ],
       "location": {
@@ -1737,7 +1934,7 @@
       "repair": 25750,
       "status": "居住中",
       "parking": "専用使用権付き・無償（車種制限）",
-      "sourceUpdated": "2026-11-24",
+      "sourceUpdated": "2026-12-20",
       "sources": [
         {
           "name": "Yahoo!不動産",
@@ -1779,6 +1976,13 @@
           "state": "掲載情報あり",
           "status": "居住中",
           "note": "Yahoo!不動産の当日または前日取得の詳細ページで3,680万円・居住中を確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 3680,
+          "state": "掲載情報あり",
+          "status": "居住中",
+          "note": "Yahoo!不動産の詳細で確認。"
         }
       ],
       "location": {
@@ -1843,6 +2047,13 @@
           "state": "掲載未確認",
           "status": null,
           "note": "ニフティ別掲載は古いキャッシュのみ"
+        },
+        {
+          "date": "2026-12-21",
+          "price": null,
+          "state": "掲載未確認",
+          "status": null,
+          "note": "建物情報または古い掲載のみ。同一住戸の現行掲載は未確認。"
         }
       ],
       "location": {
@@ -1915,6 +2126,13 @@
           "state": "掲載未確認",
           "status": null,
           "note": "元URL取得不能、別経路も古い情報のみ"
+        },
+        {
+          "date": "2026-12-21",
+          "price": null,
+          "state": "掲載未確認",
+          "status": null,
+          "note": "仲介ページは一時非公開の表示。現行掲載は未確認。"
         }
       ],
       "location": {
@@ -1985,6 +2203,13 @@
           "state": "現況要確認",
           "status": null,
           "note": "ニフティ不動産の当日または前日取得の詳細ページで3,450万円（現況未確認）を確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 3450,
+          "state": "現況要確認",
+          "status": null,
+          "note": "ニフティ不動産とSUUMOで同一住戸の価格を照合。現況は未確認。"
         }
       ],
       "renovation": {
@@ -2045,6 +2270,13 @@
           "state": "掲載情報あり",
           "status": "居住中",
           "note": "スマイティの当日または前日取得の詳細ページで3,650万円・居住中を確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 3650,
+          "state": "掲載情報あり",
+          "status": "居住中",
+          "note": "スマイティで6階・55.17㎡の3DKを確認。"
         }
       ],
       "location": {
@@ -2108,6 +2340,13 @@
           "state": "掲載情報あり",
           "status": "空室",
           "note": "ニフティ不動産の当日または前日取得の詳細ページで4,298万円・空室を確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": 4298,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "ニフティ不動産の詳細で確認。施工時期と完了状況の相違は未解消。"
         }
       ],
       "location": {
@@ -2175,6 +2414,13 @@
           "state": "掲載未確認",
           "status": null,
           "note": "元URL取得不能、同一9階住戸の別掲載は古い情報のみ"
+        },
+        {
+          "date": "2026-12-21",
+          "price": null,
+          "state": "掲載未確認",
+          "status": null,
+          "note": "ニフティは建物情報へ遷移、HOME'Sは古い掲載のみ。"
         }
       ],
       "location": {
@@ -2215,10 +2461,14 @@
         {
           "name": "SUUMO",
           "url": "https://suumo.jp/ms/chuko/kanagawa/sc_kawasakishikawasaki/nc_22202505/"
+        },
+        {
+          "name": "積水ハウス不動産",
+          "url": "https://sumusite.sekisuihouse.co.jp/kanto/mansion/detail/C20010069316/"
         }
       ],
       "note": "引渡し2027年5月下旬予定（HOME'S）。",
-      "tracking": "掲載情報あり",
+      "tracking": "掲載終了",
       "history": [
         {
           "date": "2026-12-19",
@@ -2233,6 +2483,13 @@
           "state": "現況要確認",
           "status": null,
           "note": "5階・70.2㎡・2LDK+S・所有権を確認、現況未確認"
+        },
+        {
+          "date": "2026-12-21",
+          "price": null,
+          "state": "掲載終了",
+          "status": null,
+          "note": "積水ハウス不動産の同一住戸詳細に掲載終了の明示。HOME'Sも掲載停止。現行の再掲載は確認できず。"
         }
       ]
     }
