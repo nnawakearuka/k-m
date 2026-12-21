@@ -117,6 +117,10 @@ const fees=p=>p.management!=null&&p.repair!=null?p.management+p.repair:null;
 const archived=p=>["掲載終了","掲載未確認","条件外"].includes(p.tracking);
 const history=p=>Array.isArray(p.history)?[...p.history].sort((a,b)=>a.date.localeCompare(b.date)):[];
 const confirmed=p=>history(p).filter(r=>Number.isFinite(r.price));
+function priceBounds(prices){
+ const amounts=prices.map(r=>r.price);
+ return amounts.length?{min:Math.min(...amounts),max:Math.max(...amounts)}:{min:null,max:null};
+}
 const diff=p=>{const rows=confirmed(p);return rows.length>1?rows.at(-1).price-rows[0].price:null};
 function renovationMonth(property){
  const renovation=property.renovation;
@@ -132,12 +136,14 @@ function parkingSummary(property){
 function propertyRow(p){
  const old=!p.sourceUpdated||(Date.parse(stamp)-Date.parse(p.sourceUpdated))/86400000>30;
  const change=diff(p), isArchived=archived(p), reno=p.renovation;
+ const {min,max}=priceBounds(confirmed(p));
  const renovationTag=reno?`<span class="reno-tag ${reno.status==="実施済み"?"":"warn"}">改装 ${h(reno.status)}${reno.date?" · "+h(reno.date):reno.status==="実施済み"?" · 施工月要確認":""}</span>`:"";
  return `<tr data-property="${h(p.id)}" class="${old?"row-old":""}${isArchived?" archived":""}">
   <td class="price-cell" data-label="価格"><div class="price">${fmt(p.price)}<small>万円</small></div>
    <span class="secondary">${(p.price/p.area).toFixed(1)} 万円/㎡</span>
    ${isArchived?'<span class="track">最終確認価格</span>':""}
-   ${change==null?"":`<span class="delta ${change<0?"down":change>0?"up":""}">初回比 ${change>0?"+":""}${fmt(change)}万円</span>`}</td>
+   ${change==null?"":`<span class="delta ${change<0?"down":change>0?"up":""}">初回比 ${change>0?"+":""}${fmt(change)}万円</span>`}
+   <span class="delta"${max==null?"":` title="最高 ${fmt(max)}万円・最低 ${fmt(min)}万円"`}>最高−最低 ${max==null?"—":fmt(max-min)+"万円"}</span></td>
   <td class="name"><div class="property-heading"><strong>${h(p.name)}</strong>
    <button class="star" type="button" data-id="${h(p.id)}" aria-label="${h(p.name)} お気に入り" aria-pressed="${favorites.has(p.id)}">${favorites.has(p.id)?"★":"☆"}</button></div>
    <small>${h(p.district)} ・ ${h(p.right)}<br>${h(p.station)} 徒歩${h(p.walk)}分</small>
@@ -195,7 +201,7 @@ function showHistory(p){
  const rows=history(p),prices=confirmed(p),first=prices[0],last=prices.at(-1),change=diff(p);
  $("history-title").textContent=p.name;$("history-comparison").href="./history.html?kind=property&id="+encodeURIComponent(p.id);
  $("history-subtitle").textContent=p.district+" ・ "+p.floor+"階 ・ "+p.area+"㎡";
- const amounts=prices.map(r=>r.price),max=amounts.length?Math.max(...amounts):null,min=amounts.length?Math.min(...amounts):null;
+ const {min,max}=priceBounds(prices);
  const today=rows.at(-1),yesterday=rows.at(-2);
  const daily=today&&yesterday&&Date.parse(today.date)-Date.parse(yesterday.date)===86400000&&Number.isFinite(today.price)&&Number.isFinite(yesterday.price)?today.price-yesterday.price:null;
  const amount=n=>n==null?"—":fmt(n)+"万円",delta=n=>n==null?"—":(n>0?"+":"")+amount(n);
@@ -203,7 +209,7 @@ function showHistory(p){
  $("history-body").innerHTML='<table class="history-table"><thead><tr><th>調査日</th><th>価格（万円）</th><th>確認結果</th><th>備考</th></tr></thead><tbody>'+[...rows].reverse().map(r=>'<tr><td>'+h(r.date)+'</td><td>'+(Number.isFinite(r.price)?fmt(r.price):'—')+'</td><td>'+h(r.state)+(r.status?' / '+h(r.status):'')+'</td><td>'+h(r.note||'—')+'</td></tr>').join("")+'</tbody></table>';
  const c=$("history-chart");c.style.display=prices.length>1?"block":"none";
  if(prices.length>1){const ctx=c.getContext("2d"), w=c.width,H=c.height,L=67,R=24,T=20,B=35;
- const base=Math.min(...prices.map(r=>r.price)),top=Math.max(...prices.map(r=>r.price)),pad=Math.max(10,(top-base)*.15),lo=base-pad,hi=top+pad;
+ const pad=Math.max(10,(max-min)*.15),lo=min-pad,hi=max+pad;
  const start=Date.parse(rows[0].date),end=Date.parse(rows.at(-1).date),x=r=>L+(w-L-R)*(Date.parse(r.date)-start)/Math.max(1,end-start),y=v=>T+(H-T-B)*(hi-v)/(hi-lo);
  ctx.clearRect(0,0,w,H);ctx.font="12px system-ui";ctx.textAlign="right";ctx.fillStyle="#65746f";ctx.strokeStyle="#dce4e0";ctx.lineWidth=1;
  for(let i=0;i<=3;i++){const v=lo+(hi-lo)*i/3,yy=y(v);ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(w-R,yy);ctx.stroke();ctx.fillText(fmt(Math.round(v)),L-8,yy+4)}
