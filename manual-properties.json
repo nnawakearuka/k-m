@@ -88,10 +88,18 @@
       "region": "川崎市川崎区",
       "kind": "used",
       "price": 3299,
-      "status": "要確認",
-      "tracking": "掲載未確認",
-      "checked": null,
-      "history": [],
+      "status": "空室",
+      "tracking": "掲載中",
+      "checked": "2026-12-22",
+      "history": [
+        {
+          "date": "2026-12-22",
+          "price": 3299,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "ノムコムの住戸詳細で同一住戸、価格、現況を確認。"
+        }
+      ],
       "id": "kana-lexio-sakuragawa-5-5596",
       "name": "レクシオ川崎桜川公園",
       "district": "浜町3丁目",
@@ -99,8 +107,12 @@
       "area": 55.96,
       "built": "2008-05",
       "floor": 5,
-      "note": "参考価格3,299万円（カナの候補報告）。55.96㎡の候補で、日次収集の11階・66.53㎡と区別。2LDKのため通常収集の間取り条件外。",
+      "note": "ノムコムで5階・55.96㎡の別住戸を確認。南西向き。川崎駅からバス20分、四ツ角停から徒歩1分。2LDKは通常収集の間取り条件外。",
       "sources": [
+        {
+          "name": "ノムコム",
+          "url": "https://www.nomu.com/mansion/id/RC470878/"
+        },
         {
           "name": "HOME'S",
           "url": "https://www.homes.co.jp/mansion/b-1357690021478/"
@@ -109,16 +121,32 @@
           "name": "at home",
           "url": "https://www.athome.co.jp/mansion/1130409004/"
         }
-      ]
+      ],
+      "sourceUpdated": "2026-12-11",
+      "floors": 13,
+      "station": "小田栄",
+      "walk": 18,
+      "right": "所有権",
+      "management": 15120,
+      "repair": 11500,
+      "parking": "月額14,000～18,000円（空き要確認）"
     },
     {
       "region": "川崎市川崎区",
       "kind": "used",
       "price": 3160,
       "status": "要確認",
-      "tracking": "掲載未確認",
-      "checked": null,
-      "history": [],
+      "tracking": "掲載中",
+      "checked": "2026-12-22",
+      "history": [
+        {
+          "date": "2026-12-22",
+          "price": 3160,
+          "state": "現況要確認",
+          "status": null,
+          "note": "HOME'Sの住戸詳細で同一住戸と価格を確認。現況は未確認。"
+        }
+      ],
       "id": "kana-lions-kawasaki-fujisaki-12-5586",
       "name": "ライオンズマンション川崎藤崎",
       "district": "藤崎4丁目",
@@ -127,7 +155,7 @@
       "built": "1987-04",
       "floor": 12,
       "floors": 14,
-      "note": "参考価格3,160万円（カナの候補報告）。築年が通常収集の条件外。表示するには築年数上限を「指定なし」に変更。",
+      "note": "HOME'Sで12階・55.86㎡・3,160万円の掲載を確認。現況の記載はなし。築年が通常収集の条件外。表示するには築年数上限を「指定なし」に変更。",
       "sources": [
         {
           "name": "HOME'S",
@@ -137,7 +165,8 @@
           "name": "at home",
           "url": "https://www.athome.co.jp/mansion/1183918737/"
         }
-      ]
+      ],
+      "right": "所有権"
     },
     {
       "region": "川崎市川崎区",
@@ -166,19 +195,20 @@
       "price": null,
       "status": "要確認",
       "tracking": "分譲プロジェクト",
-      "checked": null,
+      "checked": "2026-12-22",
       "history": [],
       "id": "kana-noblesse-tsurumi-royal-square",
       "name": "ノブレス横濱鶴見ロイヤルスクエア",
       "district": "市場下町",
       "station": "鶴見市場",
-      "note": "公式物件概要で所在地を確認。住戸単位の価格・販売状況は未確認。",
+      "note": "売主の公式物件概要で所在地と次期分譲概要を確認。12月下旬の予定販売価格帯は5,400万円台～7,300万円台。個別住戸の価格・現況は未確認。",
       "sources": [
         {
           "name": "ナイス・物件概要",
           "url": "https://www.house.jp/mansion/noblesse-ichiba/outline/"
         }
-      ]
+      ],
+      "sourceUpdated": "2026-12-16"
     }
   ]
 }

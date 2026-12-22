@@ -100,7 +100,6 @@ dialog{color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:
 <label><input type="checkbox" data-region="横浜市鶴見区">横浜市鶴見区</label>
 </div>
 <div class="toggle-row" role="group" aria-label="表示する物件の種類">
-<label><input type="checkbox" id="manual" checked>カナ追加を含める</label>
 <label><input type="checkbox" id="new-build">新築を含める</label>
 </div>
 <p class="toggle-row error" id="manual-load-error" hidden>カナ追加の候補を取得できませんでした。</p>
@@ -130,13 +129,13 @@ const floorLabel=p=>p.floor==null?"":p.floor+"階"+(p.floors?"/"+p.floors+"階�
 const areaLabel=p=>Number.isFinite(p.area)?p.area.toFixed(2)+"㎡":"";
 const stationLabel=p=>[p.station,p.walk==null?"":"徒歩"+p.walk+"分"].filter(Boolean).join(" ");
 const regionControls=[...document.querySelectorAll("[data-region]")];
-const filterIds=["vacant","favorites","uncertain","archived","manual","new-build"];
+const filterIds=["vacant","favorites","uncertain","archived","new-build"];
 const candidateIsOld=p=>{
  const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
  return !p.checked||(Date.parse(today)-Date.parse(p.checked))/86400000>14;
 };
 const fees=p=>p.management!=null&&p.repair!=null?p.management+p.repair:null;
-const archived=p=>["掲載終了","条件外"].includes(p.tracking)||(!p.candidate&&p.tracking==="掲載未確認");
+const archived=p=>["掲載終了","掲載未確認","条件外"].includes(p.tracking);
 const history=p=>Array.isArray(p.history)?[...p.history].sort((a,b)=>a.date.localeCompare(b.date)):[];
 const confirmed=p=>history(p).filter(r=>Number.isFinite(r.price));
 function priceBounds(prices){
@@ -164,7 +163,7 @@ function propertyRow(p){
  return `<tr data-property="${h(p.id)}" class="${old?"row-old":""}${isArchived?" archived":""}">
   <td class="price-cell" data-label="価格"><div class="price">${Number.isFinite(p.price)?fmt(p.price)+"<small>万円</small>":"価格未確認"}</div>
    <span class="secondary">${Number.isFinite(p.price)&&p.area?(p.price/p.area).toFixed(1)+" 万円/㎡":""}</span>
-   ${isArchived?'<span class="track">最終確認価格</span>':p.candidate&&p.tracking==="掲載未確認"&&p.price!=null?'<span class="track">参考価格</span>':""}
+   ${p.candidate&&p.tracking==="掲載未確認"&&p.price!=null?'<span class="track">参考価格</span>':isArchived?'<span class="track">最終確認価格</span>':""}
    ${change==null?"":`<span class="delta ${change<0?"down":change>0?"up":""}">初回比 ${change>0?"+":""}${fmt(change)}万円</span>`}
    <span class="delta"${max==null?"":` title="最高 ${fmt(max)}万円・最低 ${fmt(min)}万円"`}>最高−最低 ${max==null?"—":fmt(max-min)+"万円"}</span></td>
   <td class="name"><div class="property-heading"><strong>${h(p.name)}</strong>
@@ -220,7 +219,6 @@ function render(){
  const regions=new Set(regionControls.filter(input=>input.checked).map(input=>input.dataset.region));
  shown=all.filter(p=>{
   if(!regions.has(p.region)||p.kind==="new"&&!$("new-build").checked)return false;
-  if(p.candidate&&!p.collected&&!$("manual").checked)return false;
   if(!normalize([p.name,p.region,p.district,p.station,p.layout,p.renovation?.summary,p.renovation?.status].join(" ")).includes(q))return false;
   if($("favorites").checked&&!favorites.has(p.id))return false;
   if(archived(p))return $("archived").checked&&!$("vacant").checked;
