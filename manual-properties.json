@@ -208,7 +208,14 @@
           "url": "https://www.house.jp/mansion/noblesse-ichiba/outline/"
         }
       ],
-      "sourceUpdated": "2026-12-16"
+      "sourceUpdated": "2026-12-16",
+      "location": {
+        "lat": 35.516007,
+        "lng": 139.681851,
+        "accuracy": "district",
+        "address": "神奈川県横浜市鶴見区市場下町",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/141010590.html"
+      }
     },
     {
       "id": "plan-ver-shinkawasaki-5-6227",
@@ -246,7 +253,14 @@
           "status": "空室",
           "note": "HOME'Sで同一住戸の価格・現況を確認。"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.5451,
+        "lng": 139.658117,
+        "accuracy": "district",
+        "address": "神奈川県川崎市幸区南加瀬4丁目",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/14132227004.html"
+      }
     },
     {
       "id": "lifeplaza-minamihiyoshi-4-6032",
@@ -297,6 +311,13 @@
           "name": "HOME'S",
           "url": "https://www.homes.co.jp/mansion/b-1104060033656/"
         }
+      },
+      "location": {
+        "lat": 35.5451,
+        "lng": 139.658117,
+        "accuracy": "district",
+        "address": "神奈川県川崎市幸区南加瀬4丁目",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/14132227004.html"
       }
     },
     {
@@ -336,7 +357,14 @@
           "note": "HOME'Sで同一住戸の価格・現況を確認。"
         }
       ],
-      "sourceUpdated": "2026-12-20"
+      "sourceUpdated": "2026-12-20",
+      "location": {
+        "lat": 35.5451,
+        "lng": 139.658117,
+        "accuracy": "district",
+        "address": "神奈川県川崎市幸区南加瀬4丁目",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/14132227004.html"
+      }
     },
     {
       "id": "crescent-shinkawasaki-2-2-6100",
@@ -376,7 +404,14 @@
         }
       ],
       "parking": "空きなし（掲載上）・18,000～20,000円/月",
-      "sourceUpdated": "2026-12-22"
+      "sourceUpdated": "2026-12-22",
+      "location": {
+        "lat": 35.543324,
+        "lng": 139.663839,
+        "accuracy": "district",
+        "address": "神奈川県川崎市幸区南加瀬3丁目",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/14132227003.html"
+      }
     },
     {
       "id": "aeria-kawasaki-9-5779",
@@ -414,7 +449,14 @@
           "status": "空室",
           "note": "東急リバブルで同一住戸の価格・現況を確認。"
         }
-      ]
+      ],
+      "location": {
+        "lat": 35.547619,
+        "lng": 139.695213,
+        "accuracy": "district",
+        "address": "神奈川県川崎市幸区小向町",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/141322100.html"
+      }
     },
     {
       "id": "lions-tsunashima-7-1-6080",
@@ -454,7 +496,14 @@
         }
       ],
       "parking": "空きあり（掲載上）・料金要確認",
-      "sourceUpdated": "2026-12-22"
+      "sourceUpdated": "2026-12-22",
+      "location": {
+        "lat": 35.534654,
+        "lng": 139.650932,
+        "accuracy": "district",
+        "address": "神奈川県横浜市鶴見区駒岡5丁目",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/14101034105.html"
+      }
     },
     {
       "id": "advance-shishigaya-2-7340",
@@ -502,6 +551,13 @@
           "name": "ナイス",
           "url": "https://www.house.jp/kaitai/detail/02725530/017/"
         }
+      },
+      "location": {
+        "lat": 35.513175,
+        "lng": 139.647927,
+        "accuracy": "district",
+        "address": "神奈川県横浜市鶴見区北寺尾6丁目",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/14101026006.html"
       }
     },
     {
@@ -541,7 +597,14 @@
           "note": "ナイスで同一住戸の価格・現況を確認。"
         }
       ],
-      "sourceUpdated": "2026-12-22"
+      "sourceUpdated": "2026-12-22",
+      "location": {
+        "lat": 35.502497,
+        "lng": 139.659346,
+        "accuracy": "district",
+        "address": "神奈川県横浜市鶴見区東寺尾5丁目",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/14101109005.html"
+      }
     },
     {
       "id": "fine-city-yokohama-tsurumi",
@@ -568,7 +631,14 @@
           "url": "https://www.keihan-re.jp/mansion25004/"
         }
       ],
-      "history": []
+      "history": [],
+      "location": {
+        "lat": 35.533072,
+        "lng": 139.663984,
+        "accuracy": "district",
+        "address": "神奈川県横浜市鶴見区上末吉5丁目",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/14101035005.html"
+      }
     }
   ]
 }
