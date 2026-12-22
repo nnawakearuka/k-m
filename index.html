@@ -276,7 +276,7 @@ $("export").addEventListener("click",()=>{const csv=[["マンション","地域"
 let viewMode="list", kmMap=null, mapLayer=null, mapSignature="", mapBounds=[], mapMarkers=new Map(), mapSelectedId=null, mapSelectedKey=null;
 let parkingLots=[], parkingLoadState="loading", parkingLayer=null, parkingLineLayer=null, parkingMarkers=new Map(), parkingBounds=[], selectedParkingId=null;
 const keyOf=p=>p.region+"|"+normalize(p.name)+"|"+normalize(p.district);
-function validLocation(l){return l&&Number.isFinite(l.lat)&&Number.isFinite(l.lng)&&l.lat>=35.45&&l.lat<=35.6&&l.lng>=139.65&&l.lng<=139.85&&["building","district"].includes(l.accuracy)}
+function validLocation(l){return l&&Number.isFinite(l.lat)&&Number.isFinite(l.lng)&&l.lat>=35.45&&l.lat<=35.6&&l.lng>=139.60&&l.lng<=139.85&&["building","district"].includes(l.accuracy)}
 function locationFor(p){
  if(validLocation(p.location))return p.location;
  const sibling=all.find(x=>keyOf(x)===keyOf(p)&&validLocation(x.location));
