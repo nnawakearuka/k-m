@@ -11,6 +11,7 @@
 <div class="chart-area"><h2 id="chart-title">売出価格（万円）</h2><div id="legend" class="legend"></div><div class="chart-wrap"><canvas id="chart" role="img" aria-label="選択した物件の日次価格推移。詳細は下の表を参照"></canvas></div><p id="note" class="notice" aria-live="polite"></p></div></div>
 <div class="table-wrap" id="detail"></div></section>
 <p class="foot">売出・掲載賃料の記録であり、成約価格や空き状況を保証するものではありません。価格履歴は調査開始日以降のみです。</p></main>
+<script src="./property-data.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString("ja-JP"),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -22,8 +23,8 @@ function rows(p){return (Array.isArray(p.history)?p.history:[]).filter(r=>/^\d{4
 function low(r){return kind==="parking"?r.min:r.price}
 function high(r){return kind==="parking"?r.max:r.price}
 function priceText(r){const a=low(r),b=high(r);return !Number.isFinite(a)&&!Number.isFinite(b)?"—":(Number.isFinite(a)?fmt(a):"—")+(Number.isFinite(b)&&b!==a?"〜"+fmt(b):"")+(kind==="parking"?"円":"万円")}
-function label(p){return kind==="parking"?p.name:p.name+" "+p.floor+"階 / "+p.area+"㎡"}
-function locationLabel(p){return kind==="parking"?p.address:p.district+" ・ "+p.layout}
+function label(p){return kind==="parking"?p.name:[p.name,p.floor==null?"":p.floor+"階",p.area==null?"":p.area+"㎡"].filter(Boolean).join(" / ")}
+function locationLabel(p){return kind==="parking"?p.address:[p.region,p.district,p.layout].filter(Boolean).join(" ・ ")}
 function actual(p){return rows(p).filter(r=>Number.isFinite(low(r))||Number.isFinite(high(r)))}
 function change(p){const a=actual(p);if(a.length<2)return null;const first=low(a[0]),last=low(a.at(-1));return Number.isFinite(first)&&Number.isFinite(last)?last-first:null}
 function signed(n){return n==null?"—":(n>0?"+":"")+fmt(n)+(kind==="parking"?"円":"万円")}
@@ -60,5 +61,5 @@ function renderChart(){if(!ready)return;const {items,from,to,series}=model(),uni
 function render(){document.querySelectorAll("[data-kind]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.kind===kind)));$("stamp").textContent=stamps[kind]??"—";renderPicker();renderChart()}
 $("choices").addEventListener("change",e=>{const cb=e.target.closest("[data-id]");if(!cb)return;let a=selected[kind];if(cb.checked&&a.length<6&&!a.includes(cb.dataset.id))a.push(cb.dataset.id);if(!cb.checked)selected[kind]=a.filter(id=>id!==cb.dataset.id);render()});
 $("query").addEventListener("input",renderPicker);$("period").addEventListener("change",renderChart);$("clear").addEventListener("click",()=>{selected[kind]=[];render()});$("changed").addEventListener("click",()=>{selected[kind]=autoSelect();render()});document.querySelectorAll("[data-kind]").forEach(b=>b.addEventListener("click",()=>{kind=b.dataset.kind;$("query").value="";render()}));new ResizeObserver(()=>renderChart()).observe($("chart").parentElement);
-Promise.allSettled([fetch("./properties.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}),fetch("./parking.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})]).then(results=>{for(let i=0;i<2;i++){const k=i?"parking":"property",r=results[i];if(r.status==="fulfilled"){sets[k]=r.value[i?"lots":"properties"]||[];stamps[k]=r.value.updated}}const initial=kind;for(const k of ["property","parking"]){kind=k;selected[k]=autoSelect()}kind=initial;if(requested&&sets[kind].some(p=>p.id===requested))selected[kind]=[requested];ready=true;render();if(results.some(r=>r.status==="rejected"))$("note").textContent+=" 一部データの読み込みに失敗しました。"});
+Promise.allSettled([loadPropertyData(),fetch("./parking.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()})]).then(results=>{for(let i=0;i<2;i++){const k=i?"parking":"property",r=results[i];if(r.status==="fulfilled"){sets[k]=r.value[i?"lots":"properties"]||[];stamps[k]=r.value.updated}}const initial=kind;for(const k of ["property","parking"]){kind=k;selected[k]=autoSelect()}kind=initial;if(requested&&sets[kind].some(p=>p.id===requested))selected[kind]=[requested];ready=true;render();if(results.some(r=>r.status==="rejected")||results[0].value?.candidatesUnavailable)$("note").textContent+=" 一部データの読み込みに失敗しました。"});
 </script></body></html>

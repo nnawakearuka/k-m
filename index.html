@@ -73,6 +73,7 @@ dialog{color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:
  .property-table .price-cell::before{display:none!important}
 }
 @media(max-width:400px){.property-details{grid-template-columns:minmax(0,1fr);gap:4px}.property-details dd{margin-bottom:8px}}
+.region-filters{padding-bottom:10px}.candidate-tag{margin-top:4px;margin-right:4px}.toggle-row[hidden]{display:none}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
@@ -81,7 +82,7 @@ dialog{color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:
 <main>
 <nav class="section-tabs" aria-label="メインメニュー"><a href="./index.html" aria-current="page">マンション</a><a href="./parking.html">月極駐車場</a><a href="./history.html">価格推移</a></nav>
 <h1>物件一覧</h1>
-<p class="subtitle">川崎市川崎区 ・ 中古マンション ・ 3DK以上・2LDK+S ・ 所有権</p>
+<p class="subtitle">日次収集の物件とカナ追加の候補</p>
 <section class="stats" aria-label="表示中の集計">
 <div class="stat"><small>表示中</small><strong id="stat-count">—</strong></div><div class="stat"><small>掲載候補の最低価格</small><strong id="stat-price">—</strong></div><div class="stat"><small>掲載候補の平均価格</small><strong id="stat-average">—</strong></div><div class="stat"><small>空室（掲載上）</small><strong id="stat-vacant">—</strong></div>
 </section>
@@ -89,10 +90,20 @@ dialog{color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:
 <div class="filters">
 <div class="field"><label for="keyword">キーワード</label><input id="keyword" type="search" placeholder="物件名・駅名・リフォーム内容"></div>
 <div class="field"><label for="maxPrice">価格上限（万円）</label><input type="number" id="maxPrice" value="4500" min="0" step="100"></div>
-<div class="field"><label for="maxAge">築年数上限</label><select id="maxAge"><option value="10">10年</option><option value="20">20年</option><option value="25">25年</option><option value="30">30年</option><option value="35" selected>35年</option></select></div>
+<div class="field"><label for="maxAge">築年数上限</label><select id="maxAge"><option value="">指定なし</option><option value="10">10年</option><option value="20">20年</option><option value="25">25年</option><option value="30">30年</option><option value="35" selected>35年</option></select></div>
 <div class="field"><label for="minArea">専有面積</label><select id="minArea"><option value="0">指定なし</option><option value="50">50㎡以上</option><option value="60">60㎡以上</option><option value="65">65㎡以上</option><option value="70">70㎡以上</option></select></div>
 <div class="field"><label for="sort">並び替え</label><div class="order-field"><select id="sort"><option value="price">価格</option><option value="renovation">リフォーム時期</option><option value="unit">㎡単価</option><option value="name">マンション・周辺</option><option value="area">専有面積</option><option value="age">築年数</option><option value="walk">駅徒歩</option><option value="fees">管理・修繕費</option><option value="parking">駐車場</option><option value="status">現況・更新日</option><option value="source">掲載元</option><option value="note">備考</option><option value="history">初回掲載日</option></select><select id="direction" aria-label="並び順"><option value="asc">昇順</option><option value="desc">降順</option></select></div></div>
 </div>
+<div class="toggle-row region-filters" role="group" aria-label="表示する地域">
+<label><input type="checkbox" data-region="川崎市川崎区" checked>川崎区</label>
+<label><input type="checkbox" data-region="川崎市幸区">川崎市幸区</label>
+<label><input type="checkbox" data-region="横浜市鶴見区">横浜市鶴見区</label>
+</div>
+<div class="toggle-row" role="group" aria-label="表示する物件の種類">
+<label><input type="checkbox" id="manual" checked>カナ追加を含める</label>
+<label><input type="checkbox" id="new-build">新築を含める</label>
+</div>
+<p class="toggle-row error" id="manual-load-error" hidden>カナ追加の候補を取得できませんでした。</p>
 <div class="toggle-row"><label><input type="checkbox" id="vacant">空室のみ</label><label><input type="checkbox" id="favorites">お気に入りのみ</label><label><input type="checkbox" id="uncertain" checked>現況未確認の参考候補を含む</label><label><input type="checkbox" id="archived">掲載終了・掲載未確認・条件外も表示（価格・築年数条件外を含む）</label><button class="btn reset" id="reset" type="button">条件をリセット</button></div>
 <div class="results"><div><strong id="result-count" aria-live="polite">読み込み中</strong><small>全件表示・下限価格なし</small></div><div class="view-actions"><div class="view-switch" role="group" aria-label="表示モード"><button type="button" data-view="list" aria-pressed="true">一覧</button><button type="button" data-view="map" aria-pressed="false">地図</button><button type="button" data-view="split" aria-pressed="false">一覧＋地図</button></div><button class="btn primary" type="button" id="export">CSV出力</button></div></div>
 <div class="workspace" id="workspace" data-mode="list"><div class="scroll" id="list-pane"><table class="property-table"><thead><tr><th scope="col" data-sort="price" class="price-head" aria-sort="ascending"><button type="button" data-key="price">価格<span class="sort-arrow" aria-hidden="true">▲</span></button></th><th scope="col" data-sort="name" class="name-head" aria-sort="none"><button type="button" data-key="name">マンション<span class="sort-arrow" aria-hidden="true">↕</span></button></th><th scope="col" data-sort="area" class="spec-head" aria-sort="none"><button type="button" data-key="area">間取り・築年<span class="sort-arrow" aria-hidden="true">↕</span></button></th><th scope="col" data-sort="fees" class="fees-head" aria-sort="none"><button type="button" data-key="fees">管理・修繕費<span class="sort-arrow" aria-hidden="true">↕</span></button></th><th scope="col" data-sort="parking" class="parking-head" aria-sort="none"><button type="button" data-key="parking">駐車場<span class="sort-arrow" aria-hidden="true">↕</span></button></th><th scope="col" data-sort="status" class="status-head" aria-sort="none"><button type="button" data-key="status">現況<span class="sort-arrow" aria-hidden="true">↕</span></button></th><th scope="col">詳細・履歴</th></tr></thead><tbody id="body"></tbody></table></div><section class="map-pane" id="map-pane" aria-label="物件の地図"><div class="map-toolbar"><span id="map-count" aria-live="polite">位置情報を読み込み中</span><button type="button" class="btn" id="map-fit">全物件を表示</button></div><div class="parking-map-controls"><label><input type="checkbox" id="parking-overlay" checked> 月極駐車場も表示</label><select id="parking-origin" aria-label="距離の基準マンション"><option value="">距離の基準マンションを選択</option></select><span id="parking-count" aria-live="polite">駐車場を読み込み中</span></div><div id="property-map" aria-label="マンションと月極駐車場の地図"></div><div id="parking-distance" class="parking-distance" hidden aria-live="polite"></div><div id="map-missing" hidden></div><div class="map-footer"><p><span class="map-key">価格</span> 建物付近　 <span class="map-key approx">概略</span> 町丁目の中心（建物位置ではありません）</p><p>価格は万円。ピンを押すと住戸詳細。<span class="parking-key">P</span> 月極賃料（円/月）　<span class="parking-key approx">P 概</span> 町丁目の概略位置。概略位置は物件の掲載元・Google Mapsで確認してください。</p><p>概略位置：<a href="https://geoshape.ex.nii.ac.jp/ka/" target="_blank" rel="noopener">国勢調査町丁・字等別境界データセット（CODH作成）</a>「令和2年国勢調査町丁・字等別境界データ」（e-Stat）を加工・<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。一部アドレス・ベース・レジストリ。</p></div></section></div>
@@ -104,6 +115,7 @@ dialog{color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:
 <dialog id="property-dialog" aria-labelledby="property-title"><div class="dialog-head"><div><h2 id="property-title"></h2><p id="property-subtitle"></p></div><form method="dialog"><button class="btn">閉じる</button></form></div><div class="dialog-body"><dl class="property-details" id="property-details"></dl></div></dialog>
 <dialog id="history-dialog" aria-labelledby="history-title"><div class="dialog-head"><div><h2 id="history-title"></h2><p id="history-subtitle"></p></div><button type="button" class="btn" id="close-history">閉じる</button></div><div class="dialog-body"><div class="history-summary" id="history-summary"></div><canvas id="history-chart" class="history-chart" width="620" height="180" aria-label="確認した売出価格の日次推移" role="img"></canvas><p><a class="btn" id="history-comparison" href="./history.html">価格推移グラフで比較</a></p><div id="history-body"></div><p class="history-note">掲載情報を確認できなかった日は価格を空欄にします。掲載終了は成約を意味しません。最高額と最低額は調査開始日からの確認済み価格で集計します。</p></div></dialog>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="./property-data.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -111,10 +123,20 @@ let all=[], shown=[], favorites=new Set(), stamp="";
 try{favorites=new Set(JSON.parse(localStorage.getItem("km-favorites")||"[]"))}catch{}
 const fmt=n=>Number(n).toLocaleString("ja-JP");
 const h=s=>String(s??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const age=p=>{const d=new Date(),[y,m]=p.built.split("-").map(Number);return Math.max(0,(d.getFullYear()-y)*12+d.getMonth()+1-m)};
-const ageLabel=p=>Math.floor(age(p)/12)+"年"+(age(p)%12)+"か月";
+const age=p=>{if(!p.built)return null;const d=new Date(),[y,m]=p.built.split("-").map(Number);return Math.max(0,(d.getFullYear()-y)*12+d.getMonth()+1-m)};
+const ageLabel=p=>p.built?"築"+Math.floor(age(p)/12)+"年"+(age(p)%12)+"か月":"築年月未確認";
+const priceLabel=p=>Number.isFinite(p.price)?fmt(p.price)+"万円":"価格未確認";
+const floorLabel=p=>p.floor==null?"":p.floor+"階"+(p.floors?"/"+p.floors+"階建":"");
+const areaLabel=p=>Number.isFinite(p.area)?p.area.toFixed(2)+"㎡":"";
+const stationLabel=p=>[p.station,p.walk==null?"":"徒歩"+p.walk+"分"].filter(Boolean).join(" ");
+const regionControls=[...document.querySelectorAll("[data-region]")];
+const filterIds=["vacant","favorites","uncertain","archived","manual","new-build"];
+const candidateIsOld=p=>{
+ const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+ return !p.checked||(Date.parse(today)-Date.parse(p.checked))/86400000>14;
+};
 const fees=p=>p.management!=null&&p.repair!=null?p.management+p.repair:null;
-const archived=p=>["掲載終了","掲載未確認","条件外"].includes(p.tracking);
+const archived=p=>["掲載終了","条件外"].includes(p.tracking)||(!p.candidate&&p.tracking==="掲載未確認");
 const history=p=>Array.isArray(p.history)?[...p.history].sort((a,b)=>a.date.localeCompare(b.date)):[];
 const confirmed=p=>history(p).filter(r=>Number.isFinite(r.price));
 function priceBounds(prices){
@@ -131,34 +153,36 @@ function renovationMonth(property){
 const normalize=s=>String(s).normalize("NFKC").toLowerCase().replace(/\s/g,"");
 function link(s){const u=new URL(s.url);if(u.protocol!=="https:")return "";return '<a class="source" href="'+h(u.href)+'" target="_blank" rel="noopener noreferrer">'+h(s.name)+'</a>'}
 function parkingSummary(property){
- return `<span>${h(property.parking??"要確認")}</span><a class="parking-nearby" href="./parking.html?town=${encodeURIComponent(property.district)}">周辺の月極</a>`;
+ const nearby=property.region===kawasakiRegion&&property.district?'<a class="parking-nearby" href="./parking.html?town='+encodeURIComponent(property.district)+'">周辺の月極</a>':"";
+ return '<span>'+h(property.parking??"要確認")+'</span>'+nearby;
 }
 function propertyRow(p){
- const old=!p.sourceUpdated||(Date.parse(stamp)-Date.parse(p.sourceUpdated))/86400000>30;
+ const old=p.candidate?candidateIsOld(p):!p.sourceUpdated||(Date.parse(stamp)-Date.parse(p.sourceUpdated))/86400000>30;
  const change=diff(p), isArchived=archived(p), reno=p.renovation;
  const {min,max}=priceBounds(confirmed(p));
  const renovationTag=reno?`<span class="reno-tag ${reno.status==="実施済み"?"":"warn"}">改装 ${h(reno.status)}${reno.date?" · "+h(reno.date):reno.status==="実施済み"?" · 施工月要確認":""}</span>`:"";
  return `<tr data-property="${h(p.id)}" class="${old?"row-old":""}${isArchived?" archived":""}">
-  <td class="price-cell" data-label="価格"><div class="price">${fmt(p.price)}<small>万円</small></div>
-   <span class="secondary">${(p.price/p.area).toFixed(1)} 万円/㎡</span>
-   ${isArchived?'<span class="track">最終確認価格</span>':""}
+  <td class="price-cell" data-label="価格"><div class="price">${Number.isFinite(p.price)?fmt(p.price)+"<small>万円</small>":"価格未確認"}</div>
+   <span class="secondary">${Number.isFinite(p.price)&&p.area?(p.price/p.area).toFixed(1)+" 万円/㎡":""}</span>
+   ${isArchived?'<span class="track">最終確認価格</span>':p.candidate&&p.tracking==="掲載未確認"&&p.price!=null?'<span class="track">参考価格</span>':""}
    ${change==null?"":`<span class="delta ${change<0?"down":change>0?"up":""}">初回比 ${change>0?"+":""}${fmt(change)}万円</span>`}
    <span class="delta"${max==null?"":` title="最高 ${fmt(max)}万円・最低 ${fmt(min)}万円"`}>最高−最低 ${max==null?"—":fmt(max-min)+"万円"}</span></td>
   <td class="name"><div class="property-heading"><strong>${h(p.name)}</strong>
    <button class="star" type="button" data-id="${h(p.id)}" aria-label="${h(p.name)} お気に入り" aria-pressed="${favorites.has(p.id)}">${favorites.has(p.id)?"★":"☆"}</button></div>
-   <small>${h(p.district)} ・ ${h(p.right)}<br>${h(p.station)} 徒歩${h(p.walk)}分</small>
+   <small>${h([p.region,p.district,p.right].filter(Boolean).join(" ・ "))}<br>${h(stationLabel(p))}</small>
+   ${p.candidate?'<span class="badge candidate-tag">カナ追加</span>':""}${p.kind==="new"?'<span class="badge candidate-tag">新築</span>':""}
    ${renovationTag}</td>
-  <td class="spec-cell" data-label="間取り・築年">${h(p.layout)} ・ ${p.area.toFixed(2)}㎡
-   <span class="secondary">${h(p.built)} ・ ${h(p.floor)}階${p.floors?"/"+h(p.floors)+"階建":""}<br>築${ageLabel(p)}</span></td>
+  <td class="spec-cell" data-label="間取り・築年">${h([p.layout,areaLabel(p)].filter(Boolean).join(" ・ ")||"—")}
+   <span class="secondary">${h([p.built,floorLabel(p)].filter(Boolean).join(" ・ "))}<br>${h(ageLabel(p))}</span></td>
   <td data-label="管理・修繕費">${fees(p)==null?"—":fmt(fees(p))+"円/月"}
    <span class="secondary">${p.management==null?"—":fmt(p.management)} / ${p.repair==null?"—":fmt(p.repair)} 円</span></td>
   <td class="parking-cell" data-label="駐車場">${parkingSummary(p)}</td>
   <td data-label="現況"><span class="badge ${p.status==="空室"?"":"warn"}">${h(p.status==="要確認"?"現況未確認":p.status)}</span>
-   ${isArchived?`<span class="track">${h(p.tracking)}</span>`:""}
+   ${p.tracking&&(isArchived||p.candidate)?`<span class="track">${h(p.tracking)}</span>`:""}
    ${old?'<span class="secondary">要再確認</span>':""}</td>
   <td class="actions-cell"><div class="property-actions">
    <button type="button" class="btn" data-details="${h(p.id)}">詳細</button>
-   <button type="button" class="btn history-btn" data-history="${h(p.id)}">履歴 ${history(p).length}日</button>
+   ${history(p).length?`<button type="button" class="btn history-btn" data-history="${h(p.id)}">履歴 ${history(p).length}日</button>`:""}
    <button type="button" class="btn map-row-btn" data-map-id="${h(p.id)}">地図で見る</button>
   </div></td></tr>`;
 }
@@ -166,8 +190,12 @@ function showDetails(p){
  const reno=p.renovation;
  const details=reno?`${h(reno.status)}${reno.date?" ・ "+h(reno.date):""}<br>${h(reno.summary)} ${link(reno.source)}`:"掲載情報未確認";
  $("property-title").textContent=p.name;
- $("property-subtitle").textContent=`${p.district} ・ ${p.floor}階 ・ ${p.area}㎡`;
+ $("property-subtitle").textContent=[p.region,p.district,floorLabel(p),areaLabel(p)].filter(Boolean).join(" ・ ");
  const rows=[
+  ...(p.candidate?[
+   ["登録元","カナ追加"],["最終確認日",h(p.checked)],
+   ["掲載状況",h(p.tracking)]
+  ]:[]),
   ["リフォーム",details],
   ["駐車場",parkingSummary(p)],
   ["現況・更新日",`${h(p.status)} ・ ${h(p.sourceUpdated??"掲載元更新日不明")}`],
@@ -185,22 +213,36 @@ $("body").addEventListener("click",e=>{
  if(property)showDetails(property);
 });
 function render(){
- const q=normalize($("keyword").value), max=$("maxPrice").value===""?Infinity:Number($("maxPrice").value), years=Number($("maxAge").value), min=Number($("minArea").value);
- shown=all.filter(p=>normalize([p.name,p.district,p.station,p.layout,p.renovation?.summary,p.renovation?.status].join(" ")).includes(q)&&(archived(p)||(p.price<=max&&age(p)<=years*12&&p.area>=min))&&(!$("vacant").checked||(!archived(p)&&p.status==="空室"))&&(!$("favorites").checked||favorites.has(p.id))&&($("uncertain").checked||p.status!=="要確認"||archived(p))&&($("archived").checked||!archived(p)));
- const sorts={price:p=>p.price,unit:p=>p.price/p.area,name:p=>p.name,age:p=>age(p),area:p=>p.area,fees,walk:p=>p.walk,parking:p=>p.parking,status:p=>archived(p)?p.tracking:p.status,source:p=>p.sources[0]?.name,note:p=>p.note,history:p=>history(p)[0]?.date,renovation:renovationMonth};
+ const q=normalize($("keyword").value);
+ const max=$("maxPrice").value===""?Infinity:Number($("maxPrice").value);
+ const months=$("maxAge").value===""?Infinity:Number($("maxAge").value)*12;
+ const min=Number($("minArea").value);
+ const regions=new Set(regionControls.filter(input=>input.checked).map(input=>input.dataset.region));
+ shown=all.filter(p=>{
+  if(!regions.has(p.region)||p.kind==="new"&&!$("new-build").checked)return false;
+  if(p.candidate&&!p.collected&&!$("manual").checked)return false;
+  if(!normalize([p.name,p.region,p.district,p.station,p.layout,p.renovation?.summary,p.renovation?.status].join(" ")).includes(q))return false;
+  if($("favorites").checked&&!favorites.has(p.id))return false;
+  if(archived(p))return $("archived").checked&&!$("vacant").checked;
+  if($("vacant").checked&&p.status!=="空室")return false;
+  if(!$("uncertain").checked&&p.status==="要確認")return false;
+  return (p.price==null||p.price<=max)&&(age(p)==null||age(p)<=months)&&(min===0||p.area>=min);
+ });
+ const sorts={price:p=>p.price,unit:p=>Number.isFinite(p.price)&&p.area?p.price/p.area:null,name:p=>p.name,age:p=>age(p),area:p=>p.area,fees,walk:p=>p.walk,parking:p=>p.parking,status:p=>archived(p)?p.tracking:p.status,source:p=>p.sources[0]?.name,note:p=>p.note,history:p=>history(p)[0]?.date,renovation:renovationMonth};
  const key=$("sort").value,dir=$("direction").value==="desc"?-1:1,val=sorts[key];
  function cmp(a,b){const x=val(a),y=val(b),missing=v=>v==null||v===""||v==="要確認"||(typeof v==="number"&&!Number.isFinite(v));if(missing(x)||missing(y))return missing(x)===missing(y)?0:missing(x)?1:-1;return dir*(typeof x==="number"&&typeof y==="number"?x-y:String(x).localeCompare(String(y),"ja",{numeric:true}))}
- shown.sort((a,b)=>cmp(a,b)||a.price-b.price||a.id.localeCompare(b.id));
+ shown.sort((a,b)=>cmp(a,b)||(a.price??Infinity)-(b.price??Infinity)||a.id.localeCompare(b.id));
  document.querySelectorAll("th[data-sort]").forEach(th=>{const active=th.dataset.sort===key;th.setAttribute("aria-sort",active?(dir===1?"ascending":"descending"):"none");th.querySelector(".sort-arrow").textContent=active?(dir===1?"▲":"▼"):"↕"});
  const current=shown.filter(p=>!archived(p));
- $("stat-count").innerHTML=shown.length+"<span>件</span>";$("stat-price").innerHTML=current.length?fmt(Math.min(...current.map(p=>p.price)))+"<span>万円</span>":"—";$("stat-average").innerHTML=current.length?fmt(Math.round(current.reduce((a,p)=>a+p.price,0)/current.length))+"<span>万円</span>":"—";$("stat-vacant").innerHTML=current.filter(p=>p.status==="空室").length+"<span>件</span>";$("result-count").textContent=shown.length+" 件 / 全 "+all.length+" 件（掲載終了等 "+all.filter(archived).length+" 件）";
+ const currentPrices=current.filter(p=>p.tracking!=="掲載未確認"&&Number.isFinite(p.price)).map(p=>p.price);
+ $("stat-count").innerHTML=shown.length+"<span>件</span>";$("stat-price").innerHTML=currentPrices.length?fmt(Math.min(...currentPrices))+"<span>万円</span>":"—";$("stat-average").innerHTML=currentPrices.length?fmt(Math.round(currentPrices.reduce((a,p)=>a+p,0)/currentPrices.length))+"<span>万円</span>":"—";$("stat-vacant").innerHTML=current.filter(p=>p.status==="空室").length+"<span>件</span>";$("result-count").textContent=shown.length+" 件 / 全 "+all.length+" 件（掲載終了等 "+all.filter(archived).length+" 件）";
  $("body").innerHTML=shown.length?shown.map(propertyRow).join(""):'<tr><td colspan="7" class="empty">条件に一致する物件がありません。</td></tr>';
  updateMap();
 }
 function showHistory(p){
  const rows=history(p),prices=confirmed(p),first=prices[0],last=prices.at(-1),change=diff(p);
  $("history-title").textContent=p.name;$("history-comparison").href="./history.html?kind=property&id="+encodeURIComponent(p.id);
- $("history-subtitle").textContent=p.district+" ・ "+p.floor+"階 ・ "+p.area+"㎡";
+ $("history-subtitle").textContent=[p.region,p.district,floorLabel(p),areaLabel(p)].filter(Boolean).join(" ・ ");
  const {min,max}=priceBounds(prices);
  const today=rows.at(-1),yesterday=rows.at(-2);
  const daily=today&&yesterday&&Date.parse(today.date)-Date.parse(yesterday.date)===86400000&&Number.isFinite(today.price)&&Number.isFinite(yesterday.price)?today.price-yesterday.price:null;
@@ -222,27 +264,28 @@ $("body").addEventListener("click",e=>{const b=e.target.closest("button[data-his
 document.querySelectorAll("th[data-sort] button").forEach(b=>b.addEventListener("click",()=>{const key=b.dataset.key;if($("sort").value===key){$("direction").value=$("direction").value==="asc"?"desc":"asc"}else{$("sort").value=key;$("direction").value="asc"}render()}));
 function saveFavorites(){try{localStorage.setItem("km-favorites",JSON.stringify([...favorites]))}catch{}}
 $("body").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;const id=b.dataset.id;favorites.has(id)?favorites.delete(id):favorites.add(id);saveFavorites();render()});
-["keyword","maxPrice","maxAge","minArea","direction","vacant","favorites","uncertain","archived"].forEach(id=>$(id).addEventListener("input",render));
+["keyword","maxPrice","maxAge","minArea","direction",...filterIds].forEach(id=>$(id).addEventListener("input",render));
+regionControls.forEach(input=>input.addEventListener("change",render));
 $("sort").addEventListener("input",()=>{
  if($("sort").value==="renovation")$("direction").value="desc";
  render();
 });
-$("reset").addEventListener("click",()=>{const vals={keyword:"",maxPrice:"4500",maxAge:"35",minArea:"0",sort:"price",direction:"asc"};Object.entries(vals).forEach(([k,v])=>$(k).value=v);["vacant","favorites","uncertain","archived"].forEach(k=>$(k).checked=$(k).defaultChecked);render()});
-$("export").addEventListener("click",()=>{const csv=[["マンション","町名","価格（万円）","間取り","面積㎡","築年月","階","駅","徒歩分","管理費","修繕積立金","駐車場","現況","土地権利","掲載元更新日","掲載元URL","追跡状態","初回記録日","初回比（万円）","リフォーム状況","リフォーム時期","リフォーム内容","リフォーム掲載元URL"],...shown.map(p=>[p.name,p.district,p.price,p.layout,p.area,p.built,p.floor,p.station,p.walk,p.management,p.repair,p.parking,p.status,p.right,p.sourceUpdated,p.sources.map(s=>s.url).join(" "),p.tracking,history(p)[0]?.date,diff(p),p.renovation?.status,p.renovation?.date,p.renovation?.summary,p.renovation?.source.url])].map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"}));a.download="k-m.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)});
+$("reset").addEventListener("click",()=>{const vals={keyword:"",maxPrice:"4500",maxAge:"35",minArea:"0",sort:"price",direction:"asc"};Object.entries(vals).forEach(([k,v])=>$(k).value=v);filterIds.map($).concat(regionControls).forEach(input=>input.checked=input.defaultChecked);render()});
+$("export").addEventListener("click",()=>{const csv=[["マンション","地域","種別","登録元","町名","価格（万円）","間取り","面積㎡","築年月","階","駅","徒歩分","管理費","修繕積立金","駐車場","現況","土地権利","掲載元更新日","掲載元URL","追跡状態","初回記録日","初回比（万円）","リフォーム状況","リフォーム時期","リフォーム内容","リフォーム掲載元URL"],...shown.map(p=>[p.name,p.region,p.kind==="new"?"新築":"中古",p.candidate?"カナ追加":"日次収集",p.district,p.price,p.layout,p.area,p.built,p.floor,p.station,p.walk,p.management,p.repair,p.parking,p.status,p.right,p.sourceUpdated,p.sources.map(s=>s.url).join(" "),p.tracking,history(p)[0]?.date,diff(p),p.renovation?.status,p.renovation?.date,p.renovation?.summary,p.renovation?.source.url])].map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"}));a.download="k-m.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)});
 
 let viewMode="list", kmMap=null, mapLayer=null, mapSignature="", mapBounds=[], mapMarkers=new Map(), mapSelectedId=null, mapSelectedKey=null;
 let parkingLots=[], parkingLoadState="loading", parkingLayer=null, parkingLineLayer=null, parkingMarkers=new Map(), parkingBounds=[], selectedParkingId=null;
-const keyOf=p=>normalize(p.name)+"|"+normalize(p.district);
+const keyOf=p=>p.region+"|"+normalize(p.name)+"|"+normalize(p.district);
 function validLocation(l){return l&&Number.isFinite(l.lat)&&Number.isFinite(l.lng)&&l.lat>=35.45&&l.lat<=35.6&&l.lng>=139.65&&l.lng<=139.85&&["building","district"].includes(l.accuracy)}
 function locationFor(p){
  if(validLocation(p.location))return p.location;
  const sibling=all.find(x=>keyOf(x)===keyOf(p)&&validLocation(x.location));
  if(sibling)return sibling.location;
- const district=all.find(x=>normalize(x.district)===normalize(p.district)&&validLocation(x.location)&&x.location.accuracy==="district");
- if(district)return {...district.location,address:"神奈川県川崎市川崎区"+p.district};
+ const district=all.find(x=>x.region===p.region&&normalize(x.district)===normalize(p.district)&&validLocation(x.location)&&x.location.accuracy==="district");
+ if(district)return {...district.location,address:"神奈川県"+p.region+p.district};
  return null;
 }
-function mapExternal(p,l){const q=(l?.address||"神奈川県川崎市川崎区"+p.district)+" "+p.name;return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
+function mapExternal(p,l){const q=(l?.address||"神奈川県"+p.region+(p.district??""))+" "+p.name;return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
 function safeMapLink(url,label){try{const u=new URL(url);return u.protocol==="https:"?'<a href="'+h(u.href)+'" target="_blank" rel="noopener noreferrer">'+h(label)+'</a>':""}catch{return ""}}
 function selectMapRow(id,key){if(mapSelectedKey!==key)selectedParkingId=null;mapSelectedId=id;mapSelectedKey=key;document.querySelectorAll("#body tr[data-property]").forEach(tr=>{const p=shown.find(x=>x.id===tr.dataset.property);tr.classList.toggle("map-selected",!!p&&(id?p.id===id:keyOf(p)===key))});document.querySelectorAll(".pin-label").forEach(el=>el.classList.toggle("selected",el.dataset.mapKey===key));if(kmMap&&viewMode!=="list")updateParkingDistance()}
 function fitMap(){if(!kmMap)return;kmMap.invalidateSize();const bounds=[...mapBounds,...($("parking-overlay").checked?parkingBounds:[])];if(bounds.length===1){kmMap.setView(bounds[0],16)}else if(bounds.length){kmMap.fitBounds(bounds,{padding:[48,48],maxZoom:16})}else{kmMap.setView([35.522,139.72],13)}}
@@ -257,7 +300,7 @@ function initMap(){
 }
 function popupFor(rows,l){
  const p=rows[0];const precision=l.accuracy==="building"?"建物付近":"町丁目の概略位置（建物位置未確認）";
- return '<div class="map-popup"><h3>'+h(p.name)+'</h3><p class="map-address">'+h(l.address||p.district)+'<br>'+h(precision)+' · '+safeMapLink(l.source,"位置情報の出典")+'<br>'+safeMapLink(mapExternal(p,l),"Google Mapsで確認")+'</p>'+rows.map(x=>'<div class="popup-unit"><strong>'+fmt(x.price)+'万円</strong> · '+h(x.floor)+'階<br>'+h(x.layout)+' / '+h(x.area)+'㎡ · 築'+h(ageLabel(x))+'<span class="secondary">'+h(x.station)+' ・ '+h(x.status)+(archived(x)?' / '+h(x.tracking):'')+'</span><span class="secondary">管理・修繕 '+(fees(x)==null?"要確認":fmt(fees(x))+"円/月")+'</span><button type="button" class="btn" data-popup-row="'+h(x.id)+'">一覧で見る</button><button type="button" class="btn" data-popup-history="'+h(x.id)+'">価格履歴</button><div class="sources">'+x.sources.map(link).join("")+'</div></div>').join("")+'</div>';
+ return '<div class="map-popup"><h3>'+h(p.name)+'</h3><p class="map-address">'+h(l.address||p.district)+'<br>'+h(precision)+' · '+safeMapLink(l.source,"位置情報の出典")+'<br>'+safeMapLink(mapExternal(p,l),"Google Mapsで確認")+'</p>'+rows.map(x=>'<div class="popup-unit"><strong>'+h(priceLabel(x))+'</strong> · '+h(floorLabel(x))+'<br>'+h([x.layout,areaLabel(x),ageLabel(x)].filter(Boolean).join(" ・ "))+'<span class="secondary">'+h(x.station)+' ・ '+h(x.status)+(archived(x)?' / '+h(x.tracking):'')+'</span><span class="secondary">管理・修繕 '+(fees(x)==null?"要確認":fmt(fees(x))+"円/月")+'</span><button type="button" class="btn" data-popup-row="'+h(x.id)+'">一覧で見る</button><button type="button" class="btn" data-popup-history="'+h(x.id)+'">価格履歴</button><div class="sources">'+x.sources.map(link).join("")+'</div></div>').join("")+'</div>';
 }
 function updateMap(forceFit=false){
  if(mapSelectedKey)selectMapRow(mapSelectedId,mapSelectedKey);if(viewMode==="list")return;
@@ -274,9 +317,9 @@ function updateMap(forceFit=false){
    const clustered=new Map();
    for(const [key,g] of groups){const l=g.location,coord=l.lat+","+l.lng;if(!clustered.has(coord))clustered.set(coord,[]);clustered.get(coord).push([key,g])}
    for(const group of clustered.values()){
-     const l=group[0][1].location,rows=group.flatMap(([,g])=>g.rows),prices=rows.map(p=>p.price),lo=Math.min(...prices),hi=Math.max(...prices),label=fmt(lo)+(hi!==lo?"〜"+fmt(hi):"")+(rows.length>1?" ("+rows.length+")":""),approx=group.some(([,g])=>g.location.accuracy==="district"),old=rows.every(archived),key=group[0][0];
+     const l=group[0][1].location,rows=group.flatMap(([,g])=>g.rows),prices=rows.map(p=>p.price).filter(Number.isFinite),lo=Math.min(...prices),hi=Math.max(...prices),label=(prices.length?fmt(lo)+(hi!==lo?"〜"+fmt(hi):""):"価格未確認")+(rows.length>1?" ("+rows.length+")":""),approx=group.some(([,g])=>g.location.accuracy==="district"),old=rows.every(archived),key=group[0][0];
      const icon=L.divIcon({className:"map-pin",html:'<span class="pin-label '+(approx?"approx ":"")+(old?"old ":"")+(group.some(([k])=>k===mapSelectedKey)?"selected":"")+'" data-map-key="'+h(key)+'">'+(approx?"概 ":"")+h(label)+'</span>',iconSize:[0,0],iconAnchor:[0,0],popupAnchor:[0,-28]});
-     const marker=L.marker([l.lat,l.lng],{icon,title:rows.map(p=>p.name+" "+p.price+"万円").join(" / "),alt:rows.map(p=>p.name).join("・"),keyboard:true}).bindPopup(group.map(([,g])=>popupFor(g.rows,g.location)).join(""),{maxWidth:320,maxHeight:385});
+     const marker=L.marker([l.lat,l.lng],{icon,title:rows.map(p=>p.name+" "+priceLabel(p)).join(" / "),alt:rows.map(p=>p.name).join("・"),keyboard:true}).bindPopup(group.map(([,g])=>popupFor(g.rows,g.location)).join(""),{maxWidth:320,maxHeight:385});
      marker.on("click",()=>selectMapRow(null,key));marker.on("popupopen",ev=>{const el=ev.popup.getElement();if(!el)return;el.querySelectorAll("[data-popup-history]").forEach(b=>b.onclick=()=>{const p=all.find(x=>x.id===b.dataset.popupHistory);if(p)showHistory(p)});el.querySelectorAll("[data-popup-row]").forEach(b=>b.onclick=()=>showListRow(b.dataset.popupRow))});mapLayer.addLayer(marker);for(const [k] of group)mapMarkers.set(k,marker);mapBounds.push([l.lat,l.lng]);
    }
    updateParkingOverlay();fitMap();
@@ -293,7 +336,7 @@ function walkingLink(p,l,lot){if(l.accuracy!=="building"||!/(?:丁目\d+[-−ー
 function parkingPopup(lots){const p=originProperty(),l=p&&locationFor(p);return '<div class="map-popup parking-popup">'+lots.map(lot=>{const pl=lot.location,d=l&&distanceInfo(l,pl);return '<div class="popup-unit"><h3>'+h(lot.name)+'</h3><strong>'+h(parkingPrice(lot))+'/月</strong><br>'+h(lot.status)+'<br>'+h(lot.address)+'<br><span class="secondary">'+h(parkingPrecision(pl))+'</span>'+(d?'<p>基準：'+h(p.name)+'<br>直線距離 '+h(d.label)+(d.district?'（町丁目中心を使用）':'')+'</p>':'')+safeMapLink(lot.url,"掲載元")+' · <a href="./history.html?kind=parking&amp;id='+encodeURIComponent(lot.id)+'">賃料推移</a> · '+safeMapLink(pl.source,"座標出典")+(d&&walkingLink(p,l,lot)?' · '+walkingLink(p,l,lot):'')+'</div>'}).join("")+'</div>'}
 function updateParkingOverlay(){
  if(!kmMap||!parkingLayer)return;
- const enabled=$("parking-overlay").checked,allLots=availableLots(),located=allLots.filter(p=>validParkingLocation(p.location));
+ const enabled=$("parking-overlay").checked&&regionControls.some(input=>input.checked&&input.dataset.region===kawasakiRegion),allLots=availableLots(),located=allLots.filter(p=>validParkingLocation(p.location));
  const groups=new Map();for(const lot of located){const l=lot.location,k=l.lat+","+l.lng;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(lot)}
  parkingLayer.clearLayers();parkingMarkers.clear();parkingBounds=[];
  if(enabled)for(const lots of groups.values()){const l=lots[0].location,low=Math.min(...lots.map(p=>p.min)),approx=lots.some(p=>p.location.accuracy!=="site"),label="P "+(approx?"概 ":"")+fmt(low)+"円"+(lots.length>1?" ("+lots.length+")":"");
@@ -311,7 +354,7 @@ function updateParkingDistance(){
  parkingLineLayer.clearLayers();const panel=$("parking-distance");if(!$("parking-overlay").checked){panel.hidden=true;return}panel.hidden=false;
  const p=originProperty(),l=p&&locationFor(p);
  if(!l){panel.innerHTML='<p>マンションのピンを押すか、上の選択欄から基準マンションを選ぶと、駐車場までの距離を近い順に表示します。</p>';return}
- const near=availableLots().filter(a=>validParkingLocation(a.location)).map(lot=>({lot,d:distanceInfo(l,lot.location)})).sort((a,b)=>a.d.m-b.d.m);
+ const near=(p.region===kawasakiRegion?availableLots():[]).filter(a=>validParkingLocation(a.location)).map(lot=>({lot,d:distanceInfo(l,lot.location)})).sort((a,b)=>a.d.m-b.d.m);
  if(!near.length){panel.innerHTML='<h3>'+h(p.name)+'</h3><p>距離を算出できる駐車場がありません。</p>';return}
  const selected=near.find(x=>x.lot.id===selectedParkingId)||near[0];selectedParkingId=selected.lot.id;
  if(selected.d.m>0)L.polyline([[l.lat,l.lng],[selected.lot.location.lat,selected.lot.location.lng]],{color:"#2259a7",weight:3,dashArray:"5 7",interactive:false}).addTo(parkingLineLayer);
@@ -344,7 +387,7 @@ $("body").addEventListener("click",e=>{const b=e.target.closest("[data-map-id]")
 try{const stored=localStorage.getItem("km-view");if(stored)setView(stored,false)}catch{}
 
 fetch("./parking.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>{if(!Array.isArray(data.lots))throw Error("parking");parkingLots=data.lots;parkingLoadState="ready";if(kmMap&&viewMode!=="list"){updateParkingOverlay();fitMap()}}).catch(()=>{parkingLoadState="error";if(kmMap&&viewMode!=="list")updateParkingOverlay()});
-fetch("./properties.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>{stamp=data.updated;all=data.properties.filter(p=>archived(p)||(p.right==="所有権"&&(/^(?:[3-9]|[1-9]\d+)(?:DK|LDK|K)/.test(p.layout)||/^2(?:SLDK|LDK\+(?:S|納戸|サービスルーム))/.test(String(p.layout).normalize("NFKC").replace(/\s/g,"")))&&!["賃貸中","オーナーチェンジ"].includes(p.status)));$("updated").textContent=stamp;$("portals").innerHTML=data.portals.map(link).join("");render()}).catch(()=>{$("result-count").textContent="読み込みに失敗しました";$("body").innerHTML='<tr><td colspan="7" class="error">物件データを取得できませんでした。再読み込みしてください。</td></tr>'});
+loadPropertyData().then(data=>{stamp=data.updated;$("manual-load-error").hidden=!data.candidatesUnavailable;all=data.properties.filter(p=>p.candidate||archived(p)||(p.right==="所有権"&&(/^(?:[3-9]|[1-9]\d+)(?:DK|LDK|K)/.test(p.layout)||/^2(?:SLDK|LDK\+(?:S|納戸|サービスルーム))/.test(String(p.layout).normalize("NFKC").replace(/\s/g,"")))&&!["賃貸中","オーナーチェンジ"].includes(p.status)));$("updated").textContent=stamp;$("portals").innerHTML=data.portals.map(link).join("");render()}).catch(()=>{$("result-count").textContent="読み込みに失敗しました";$("body").innerHTML='<tr><td colspan="7" class="error">物件データを取得できませんでした。再読み込みしてください。</td></tr>'});
 </script>
 </body>
 </html>

@@ -1,0 +1,184 @@
+{
+  "updated": "2026-12-22",
+  "properties": [
+    {
+      "region": "川崎市川崎区",
+      "kind": "used",
+      "price": 3280,
+      "status": "要確認",
+      "tracking": "掲載未確認",
+      "checked": null,
+      "history": [
+        {
+          "date": "2026-12-22",
+          "price": null,
+          "state": "掲載未確認",
+          "status": null,
+          "note": "SUUMOは建物情報に遷移。HOME'S・at homeで同一住戸の現行掲載を再確認できず。"
+        }
+      ],
+      "id": "kana-diapalace-kawasaki-parkside-4-6480",
+      "name": "ダイアパレス川崎パークサイド",
+      "district": "鋼管通3丁目",
+      "layout": "3LDK",
+      "area": 64.8,
+      "built": "1997-02",
+      "floor": 4,
+      "floors": 7,
+      "station": "浜川崎",
+      "walk": 10,
+      "management": 15098,
+      "repair": 11920,
+      "parking": "空きなし（候補報告時）",
+      "note": "参考価格3,280万円（カナの候補報告）。4階・64.80㎡、バルコニー13.67㎡。南東角住戸、主要採光面は南の掲載もあり。川崎駅からバス16分、鋼管通三丁目停から徒歩3分。SUUMOは建物情報に遷移し、別掲載も再取得できなかったため現行販売は要確認。",
+      "sources": [
+        {
+          "name": "SUUMO",
+          "url": "https://suumo.jp/ms/chuko/kanagawa/sc_kawasakishikawasaki/nc_22202061/"
+        },
+        {
+          "name": "HOME'S",
+          "url": "https://www.homes.co.jp/mansion/b-35012490000086/"
+        },
+        {
+          "name": "at home",
+          "url": "https://www.athome.co.jp/mansion/1022577091/"
+        }
+      ]
+    },
+    {
+      "region": "川崎市川崎区",
+      "kind": "used",
+      "price": 3680,
+      "status": "居住中",
+      "tracking": "掲載中",
+      "checked": "2026-12-22",
+      "history": [
+        {
+          "date": "2026-12-22",
+          "price": 3680,
+          "state": "掲載情報あり",
+          "status": "居住中",
+          "note": "東急リバブルに同一住戸の価格・現況を確認。"
+        }
+      ],
+      "id": "kana-urbanview-kawasaki-daishi-3-7568",
+      "name": "アーバンビュー川崎大師",
+      "district": "藤崎4丁目",
+      "layout": "2LDK",
+      "area": 75.68,
+      "built": "2002-08",
+      "floor": 3,
+      "floors": 5,
+      "station": "川崎大師",
+      "walk": 17,
+      "management": 14200,
+      "repair": 24220,
+      "right": "所有権",
+      "sourceUpdated": "2026-12-22",
+      "note": "2LDKのため通常収集の間取り条件外。南向き。川崎駅からバス15分、池藤橋停から徒歩1分。",
+      "sources": [
+        {
+          "name": "東急リバブル",
+          "url": "https://www.livable.co.jp/mansion/C1426Z508/"
+        }
+      ]
+    },
+    {
+      "region": "川崎市川崎区",
+      "kind": "used",
+      "price": 3299,
+      "status": "要確認",
+      "tracking": "掲載未確認",
+      "checked": null,
+      "history": [],
+      "id": "kana-lexio-sakuragawa-5-5596",
+      "name": "レクシオ川崎桜川公園",
+      "district": "浜町3丁目",
+      "layout": "2LDK",
+      "area": 55.96,
+      "built": "2008-05",
+      "floor": 5,
+      "note": "参考価格3,299万円（カナの候補報告）。55.96㎡の候補で、日次収集の11階・66.53㎡と区別。2LDKのため通常収集の間取り条件外。",
+      "sources": [
+        {
+          "name": "HOME'S",
+          "url": "https://www.homes.co.jp/mansion/b-1357690021478/"
+        },
+        {
+          "name": "at home",
+          "url": "https://www.athome.co.jp/mansion/1130409004/"
+        }
+      ]
+    },
+    {
+      "region": "川崎市川崎区",
+      "kind": "used",
+      "price": 3160,
+      "status": "要確認",
+      "tracking": "掲載未確認",
+      "checked": null,
+      "history": [],
+      "id": "kana-lions-kawasaki-fujisaki-12-5586",
+      "name": "ライオンズマンション川崎藤崎",
+      "district": "藤崎4丁目",
+      "layout": "3LDK",
+      "area": 55.86,
+      "built": "1987-04",
+      "floor": 12,
+      "floors": 14,
+      "note": "参考価格3,160万円（カナの候補報告）。築年が通常収集の条件外。表示するには築年数上限を「指定なし」に変更。",
+      "sources": [
+        {
+          "name": "HOME'S",
+          "url": "https://www.homes.co.jp/mansion/b-1420200002114/"
+        },
+        {
+          "name": "at home",
+          "url": "https://www.athome.co.jp/mansion/1183918737/"
+        }
+      ]
+    },
+    {
+      "region": "川崎市川崎区",
+      "kind": "new",
+      "price": null,
+      "status": "要確認",
+      "tracking": "分譲プロジェクト",
+      "checked": "2026-12-22",
+      "history": [],
+      "id": "kana-heimsuite-kojimashinden",
+      "name": "ハイムスイート川崎小島新田",
+      "district": "塩浜1丁目",
+      "built": "2026-02",
+      "station": "小島新田",
+      "note": "公式物件概要の先着順価格帯は4,648万〜6,158万円。第5期6次以降は3,900万円台〜6,000万円台の予定価格。個別住戸の価格・現況は未登録。",
+      "sources": [
+        {
+          "name": "積水化学工業・物件概要",
+          "url": "https://www.sekisuiheim.com/safeandsound/hs-ks/iframe.html"
+        }
+      ]
+    },
+    {
+      "region": "横浜市鶴見区",
+      "kind": "new",
+      "price": null,
+      "status": "要確認",
+      "tracking": "分譲プロジェクト",
+      "checked": null,
+      "history": [],
+      "id": "kana-noblesse-tsurumi-royal-square",
+      "name": "ノブレス横濱鶴見ロイヤルスクエア",
+      "district": "市場下町",
+      "station": "鶴見市場",
+      "note": "公式物件概要で所在地を確認。住戸単位の価格・販売状況は未確認。",
+      "sources": [
+        {
+          "name": "ナイス・物件概要",
+          "url": "https://www.house.jp/mansion/noblesse-ichiba/outline/"
+        }
+      ]
+    }
+  ]
+}
