@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "properties": [
     {
       "region": "川崎市川崎区",
@@ -638,6 +638,220 @@
         "accuracy": "district",
         "address": "神奈川県横浜市鶴見区上末吉5丁目",
         "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/14101035005.html"
+      }
+    },
+    {
+      "id": "angelheim-nittohama-koen-2-7-6325",
+      "name": "エンゼルハイム日東浜公園第2",
+      "district": "朝日町1丁目",
+      "price": 3370,
+      "area": 63.25,
+      "built": "1999-03",
+      "floor": 7,
+      "floors": 7,
+      "station": "安善",
+      "walk": 9,
+      "management": 6700,
+      "repair": 16450,
+      "status": "居住中",
+      "parking": "敷地内空き1台（掲載上）・月額20,000円",
+      "note": "鶴見駅からバス15分、大東町から徒歩4分。",
+      "sources": [
+        {
+          "name": "HOME'S",
+          "url": "https://www.homes.co.jp/mansion/b-35012340000029/"
+        }
+      ],
+      "renovation": {
+        "status": "実施済み",
+        "date": "2022-07",
+        "summary": "浴室・トイレ・洗面所・給湯器、壁・天井・全室クロス・床・建具を施工。",
+        "source": {
+          "name": "HOME'S",
+          "url": "https://www.homes.co.jp/mansion/b-35012340000029/"
+        }
+      },
+      "region": "横浜市鶴見区",
+      "kind": "used",
+      "origin": "個別調査",
+      "layout": "3LDK",
+      "right": "所有権",
+      "tracking": "掲載中",
+      "checked": "2026-12-23",
+      "sourceUpdated": "2026-12-23",
+      "history": [
+        {
+          "date": "2026-12-23",
+          "price": 3370,
+          "state": "掲載情報あり",
+          "status": "居住中",
+          "note": "HOME'Sの12月23日更新の住戸詳細で価格・現況を確認。"
+        }
+      ],
+      "location": {
+        "lat": 35.502101,
+        "lng": 139.696649,
+        "accuracy": "district",
+        "address": "神奈川県横浜市鶴見区朝日町1丁目",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/14101090001.html"
+      }
+    },
+    {
+      "id": "angelbressa-tsurumi-shioiri-3-6327",
+      "name": "エンゼルブレッサ鶴見汐入",
+      "district": "汐入町3丁目",
+      "price": 3499,
+      "area": 63.27,
+      "built": "2000-02",
+      "floor": 3,
+      "floors": 7,
+      "station": "弁天橋",
+      "walk": 7,
+      "management": 10250,
+      "repair": 16460,
+      "status": "空室",
+      "parking": "敷地内空きなし（掲載上）",
+      "note": "ナイス売主。引渡しは2027年1月下旬予定。",
+      "sources": [
+        {
+          "name": "HOME'S",
+          "url": "https://www.homes.co.jp/mansion/b-1477490000019/"
+        },
+        {
+          "name": "ナイス",
+          "url": "https://www.house.jp/kaitai/detail/02725682/017/"
+        }
+      ],
+      "renovation": {
+        "status": "予定",
+        "date": "2027-01",
+        "summary": "1月中旬完了予定。キッチン・浴室・トイレ・洗面台を交換し、クロス・フローリングを張り替え。",
+        "source": {
+          "name": "ナイス",
+          "url": "https://www.house.jp/kaitai/detail/02725682/017/"
+        }
+      },
+      "region": "横浜市鶴見区",
+      "kind": "used",
+      "origin": "個別調査",
+      "layout": "3LDK",
+      "right": "所有権",
+      "tracking": "掲載中",
+      "checked": "2026-12-23",
+      "sourceUpdated": "2026-12-23",
+      "history": [
+        {
+          "date": "2026-12-23",
+          "price": 3499,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "HOME'Sの12月23日更新の住戸詳細で価格・現況を確認。"
+        }
+      ],
+      "location": {
+        "lat": 35.499463,
+        "lng": 139.690112,
+        "accuracy": "district",
+        "address": "神奈川県横浜市鶴見区汐入町3丁目",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/14101094003.html"
+      }
+    },
+    {
+      "id": "citywinds-parkfront-2-7821",
+      "name": "シティウインズパークフロント",
+      "district": "向井町4丁目",
+      "price": 3180,
+      "area": 78.21,
+      "built": "1999-07",
+      "floor": 2,
+      "floors": 7,
+      "station": "京急鶴見",
+      "walk": 19,
+      "management": 17300,
+      "repair": 16900,
+      "status": "空室",
+      "parking": "敷地内空きなし（掲載上）",
+      "note": "2階にはエレベーターが停まりません。管理組合運営協力金は月額3,000円と掲載。",
+      "sources": [
+        {
+          "name": "HOME'S",
+          "url": "https://www.homes.co.jp/mansion/b-37263980000084/"
+        },
+        {
+          "name": "住友不動産ステップ",
+          "url": "https://www.stepon.co.jp/mansion/detail_16243213/"
+        }
+      ],
+      "region": "横浜市鶴見区",
+      "kind": "used",
+      "origin": "個別調査",
+      "layout": "3LDK",
+      "right": "所有権",
+      "tracking": "掲載中",
+      "checked": "2026-12-23",
+      "sourceUpdated": "2026-12-23",
+      "history": [
+        {
+          "date": "2026-12-23",
+          "price": 3180,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "HOME'Sと住友不動産ステップで2階・78.21㎡の掲載価格3,180万円を照合。"
+        }
+      ],
+      "location": {
+        "lat": 35.505401,
+        "lng": 139.692348,
+        "accuracy": "district",
+        "address": "神奈川県横浜市鶴見区向井町4丁目",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/14101072004.html"
+      }
+    },
+    {
+      "id": "yokohama-island-garden-7-7002",
+      "name": "ヨコハマアイランドガーデン",
+      "district": "平安町2丁目",
+      "price": 4380,
+      "area": 70.02,
+      "built": "2004-02",
+      "floor": 7,
+      "floors": 11,
+      "station": "鶴見",
+      "walk": 22,
+      "management": 12810,
+      "repair": 13470,
+      "status": "空室",
+      "parking": "敷地内空き1台（掲載上）・月額3,500円",
+      "note": "鶴見駅からバス10分、アイランドガーデンから徒歩1分。",
+      "sources": [
+        {
+          "name": "HOME'S",
+          "url": "https://www.homes.co.jp/mansion/b-35012340000090/"
+        }
+      ],
+      "region": "横浜市鶴見区",
+      "kind": "used",
+      "origin": "個別調査",
+      "layout": "3LDK",
+      "right": "所有権",
+      "tracking": "掲載中",
+      "checked": "2026-12-23",
+      "sourceUpdated": "2026-12-23",
+      "history": [
+        {
+          "date": "2026-12-23",
+          "price": 4380,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "HOME'Sの12月23日更新の住戸詳細で価格・現況を確認。"
+        }
+      ],
+      "location": {
+        "lat": 35.509808,
+        "lng": 139.693539,
+        "accuracy": "district",
+        "address": "神奈川県横浜市鶴見区平安町2丁目",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/14101070002.html"
       }
     }
   ]
