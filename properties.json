@@ -2384,16 +2384,20 @@
       "repair": 9690,
       "status": "要確認",
       "parking": "空きあり・500〜6,900円/月",
-      "sourceUpdated": "2026-12-11",
+      "sourceUpdated": "2026-12-21",
       "sources": [
         {
           "name": "goo住宅・不動産",
           "url": "https://house.goo.ne.jp/buy/um/detail/1/14131/030Z22015771/042189009/x1030Z22015771.html"
+        },
+        {
+          "name": "SUUMO",
+          "url": "https://suumo.jp/ms/chuko/kanagawa/sc_kawasakishikawasaki/nc_22015771/"
         }
       ],
       "note": "現況欄が空欄のため参考候補。徒歩はバス停から。CATV1,640円/月。",
       "right": "所有権",
-      "tracking": "掲載未確認",
+      "tracking": "掲載情報あり",
       "history": [
         {
           "date": "2026-12-17",
@@ -2439,10 +2443,10 @@
         },
         {
           "date": "2026-12-23",
-          "price": null,
-          "state": "掲載未確認",
+          "price": 4480,
+          "state": "現況要確認",
           "status": null,
-          "note": "既存URLと棟名・面積で照合したが、現行の同一住戸掲載を再確認できず。"
+          "note": "SUUMOで京町3丁目・8階・71.34㎡・3LDK・所有権・4,480万円。情報提供12月21日、次回更新12月29日。入居現況の明記と住戸内リフォームは確認できず。"
         }
       ],
       "location": {
