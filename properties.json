@@ -3027,6 +3027,58 @@
         "address": "神奈川県川崎市川崎区小田7丁目2-1",
         "source": "https://sumnara.jp/mansion/143786"
       }
+    },
+    {
+      "id": "cosmo-kawasaki-urbanform-11-5775",
+      "name": "コスモ川崎アーバンフォルム",
+      "district": "追分町",
+      "price": 3480,
+      "layout": "3LDK",
+      "area": 57.75,
+      "built": "1996-02",
+      "floor": 11,
+      "floors": 12,
+      "station": "川崎",
+      "walk": null,
+      "management": 13040,
+      "repair": 15200,
+      "status": "空室",
+      "parking": "敷地内・月額21,000～23,000円（空き要確認）",
+      "sourceUpdated": "2026-12-21",
+      "right": "所有権",
+      "sources": [
+        {
+          "name": "恵比寿不動産",
+          "url": "https://ebisu-sales.com/mansion/%E5%A3%B2%E8%B2%B7/16916/29198/"
+        }
+      ],
+      "note": "川崎駅からバス9分、鋼管病院前から徒歩1分（掲載上）。別掲載で57.55㎡とある住戸は同一性未確定。",
+      "tracking": "掲載情報あり",
+      "history": [
+        {
+          "date": "2026-12-23",
+          "price": 3480,
+          "state": "掲載情報あり",
+          "status": "空室",
+          "note": "恵比寿不動産（12月21日更新）で11階・57.75㎡・3LDK・所有権・空室を確認。"
+        }
+      ],
+      "renovation": {
+        "status": "実施済み",
+        "date": "2026-08",
+        "summary": "キッチン・便器交換、床・クロス・襖・障子張替え、畳表替え、クリーニング。",
+        "source": {
+          "name": "恵比寿不動産",
+          "url": "https://ebisu-sales.com/mansion/%E5%A3%B2%E8%B2%B7/16916/29198/"
+        }
+      },
+      "location": {
+        "lat": 35.519319,
+        "lng": 139.714665,
+        "accuracy": "district",
+        "address": "神奈川県川崎市川崎区追分町",
+        "source": "https://geoshape.ex.nii.ac.jp/ka/resource/14/141310530.html"
+      }
     }
   ],
   "portals": [
