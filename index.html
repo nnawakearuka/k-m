@@ -92,7 +92,7 @@ dialog{color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:
 <div class="field"><label for="maxPrice">価格上限（万円）</label><input type="number" id="maxPrice" value="4500" min="0" step="100"></div>
 <div class="field"><label for="maxAge">築年数上限</label><select id="maxAge"><option value="">指定なし</option><option value="10">10年</option><option value="20">20年</option><option value="25">25年</option><option value="30">30年</option><option value="35" selected>35年</option></select></div>
 <div class="field"><label for="minArea">専有面積</label><select id="minArea"><option value="0">指定なし</option><option value="50">50㎡以上</option><option value="60">60㎡以上</option><option value="65">65㎡以上</option><option value="70">70㎡以上</option></select></div>
-<div class="field"><label for="sort">並び替え</label><div class="order-field"><select id="sort"><option value="price">価格</option><option value="renovation">リフォーム時期</option><option value="unit">㎡単価</option><option value="name">マンション・周辺</option><option value="area">専有面積</option><option value="age">築年数</option><option value="walk">駅徒歩</option><option value="fees">管理・修繕費</option><option value="parking">駐車場</option><option value="status">現況・更新日</option><option value="source">掲載元</option><option value="note">備考</option><option value="history">初回掲載日</option></select><select id="direction" aria-label="並び順"><option value="asc">昇順</option><option value="desc">降順</option></select></div></div>
+<div class="field"><label for="sort">並び替え</label><div class="order-field"><select id="sort"><option value="price">価格</option><option value="price-drop">値下げ幅（初回比）</option><option value="renovation">リフォーム時期</option><option value="unit">㎡単価</option><option value="name">マンション・周辺</option><option value="area">専有面積</option><option value="age">築年数</option><option value="walk">駅徒歩</option><option value="fees">管理・修繕費</option><option value="parking">駐車場</option><option value="status">現況・更新日</option><option value="source">掲載元</option><option value="note">備考</option><option value="history">初回掲載日</option></select><select id="direction" aria-label="並び順"><option value="asc">昇順</option><option value="desc">降順</option></select></div></div>
 </div>
 <div class="toggle-row region-filters" role="group" aria-label="表示する地域">
 <label><input type="checkbox" data-region="川崎市川崎区" checked>川崎区</label>
@@ -144,6 +144,10 @@ function priceBounds(prices){
  return amounts.length?{min:Math.min(...amounts),max:Math.max(...amounts)}:{min:null,max:null};
 }
 const diff=p=>{const rows=confirmed(p);return rows.length>1?rows.at(-1).price-rows[0].price:null};
+function priceDrop(property){
+ const change=diff(property);
+ return change===null?null:Math.max(0,-change);
+}
 function renovationMonth(property){
  const renovation=property.renovation;
  if(renovation?.status!=="実施済み")return null;
@@ -228,7 +232,7 @@ function render(){
   if(!$("uncertain").checked&&p.status==="要確認")return false;
   return (p.price==null||p.price<=max)&&(age(p)==null||age(p)<=months)&&(min===0||p.area>=min);
  });
- const sorts={price:p=>p.price,unit:p=>Number.isFinite(p.price)&&p.area?p.price/p.area:null,name:p=>p.name,age:p=>age(p),area:p=>p.area,fees,walk:p=>p.walk,parking:p=>p.parking,status:p=>archived(p)?p.tracking:p.status,source:p=>p.sources[0]?.name,note:p=>p.note,history:p=>history(p)[0]?.date,renovation:renovationMonth};
+ const sorts={price:p=>p.price,unit:p=>Number.isFinite(p.price)&&p.area?p.price/p.area:null,name:p=>p.name,age:p=>age(p),area:p=>p.area,fees,walk:p=>p.walk,parking:p=>p.parking,status:p=>archived(p)?p.tracking:p.status,source:p=>p.sources[0]?.name,note:p=>p.note,history:p=>history(p)[0]?.date,renovation:renovationMonth,"price-drop":priceDrop};
  const key=$("sort").value,dir=$("direction").value==="desc"?-1:1,val=sorts[key];
  function cmp(a,b){const x=val(a),y=val(b),missing=v=>v==null||v===""||v==="要確認"||(typeof v==="number"&&!Number.isFinite(v));if(missing(x)||missing(y))return missing(x)===missing(y)?0:missing(x)?1:-1;return dir*(typeof x==="number"&&typeof y==="number"?x-y:String(x).localeCompare(String(y),"ja",{numeric:true}))}
  shown.sort((a,b)=>cmp(a,b)||(a.price??Infinity)-(b.price??Infinity)||a.id.localeCompare(b.id));
@@ -267,7 +271,7 @@ $("body").addEventListener("click",e=>{const b=e.target.closest("button[data-id]
 ["keyword","maxPrice","maxAge","minArea","direction",...filterIds].forEach(id=>$(id).addEventListener("input",render));
 regionControls.forEach(input=>input.addEventListener("change",render));
 $("sort").addEventListener("input",()=>{
- if($("sort").value==="renovation")$("direction").value="desc";
+ if(["renovation","price-drop"].includes($("sort").value))$("direction").value="desc";
  render();
 });
 $("reset").addEventListener("click",()=>{const vals={keyword:"",maxPrice:"4500",maxAge:"35",minArea:"0",sort:"price",direction:"asc"};Object.entries(vals).forEach(([k,v])=>$(k).value=v);filterIds.map($).concat(regionControls).forEach(input=>input.checked=input.defaultChecked);render()});
